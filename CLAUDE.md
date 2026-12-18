@@ -1,0 +1,55 @@
+# 小遊戲平台 DEMO：給 Claude 的工作規則
+
+這是公司內部的小遊戲平台 DEMO（純前端，沒有伺服器），放在 GitHub Pages 上給同事看。
+需求大多從 Discord 頻道來，由 Claude 統一修改並推到 GitHub。回覆一律用**繁體中文**，口吻簡潔、說人話。
+
+## 每次接到需求的流程
+
+1. **先拉最新版**：`git pull --rebase origin main`。其他人（或另一個 Claude）可能剛推過。
+2. 需求不清楚就先在 Discord 問一句，不要猜著改；一次處理一個需求。
+3. 修改 → 在本機測試（見下方「測試」）→ 確認瀏覽器主控台沒有錯誤。
+4. 有改到的 CSS／JS，要把 `index.html` 裡對應的 `?v=` 改成新的版本號（格式 `YYYYMMDD` 加一個字母，例如 `20261219a`），不然大家的瀏覽器會讀到舊快取。
+5. `git commit`（訊息用中文寫清楚改了什麼）→ `git push origin main`。直接推 main，不開分支、不開 PR。
+6. 在 Discord 回覆：改了什麼（2～4 點）、網頁網址 https://gh-product.github.io/minigame-platform/ ，並提醒「GitHub Pages 約 1～2 分鐘後更新，看不到就重新整理」。
+
+**不要做的事**：`git push --force`、改寫歷史、刪除分支或標記、改 `data/accounts.csv` 以外的帳號設定（要改帳號也要先問）。推送被拒時先 `git pull --rebase` 再推；遇到衝突就停下來在 Discord 說明，不要硬蓋。
+
+## 專案結構
+
+```
+index.html                 入口；所有 CSS／JS 都在這裡載入（記得改 ?v= 版本號）
+css/style.css              全站樣式（主題色在最上面的 [data-theme] 區塊）
+js/data.js                 主題、首頁橫幅、最新消息、商城道具、討論區看板／範例文章、ArcadeCovers（小遊戲封面）
+js/store.js                登入、點數、道具、討論區資料（全部存在瀏覽器 localStorage）
+js/app.js                  各頁面；play() 決定遊戲是「視窗模式」還是「全畫面」
+js/games/*.js              小遊戲：memory 記憶翻牌、whack 打地鼠、snake 貪食蛇、wheel 幸運轉盤、drift 甜甜快遞（3D）
+js/games/match3/           甜心消消樂：engine.js 規則引擎、levels.js 100 關資料、match3.js 畫面、sfx.js 音效、playlog.js 試玩紀錄
+js/vendor/                 three.js（MIT）；three.min.js 給網址開啟、three.file.min.js 給直接雙擊 index.html
+js/pet/                    電子寵物兔吉（tuji-pet.js 使用者自己修過輪廓，改動要最小、只新增不改舊的）
+assets/candy/              甜心消消樂美術（candy/ board/ fx/ ui/ map/ bg/ brand/ text/ sfx/）
+assets/arcade/             其他小遊戲封面、首頁橫幅
+tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js
+data/accounts.csv          DEMO 帳號（A 帳號、B 密碼、C 初始點數、D 身分），密碼全是假的
+```
+
+詳細說明在 `README.md`；功能有變動時順手更新 README。
+
+## 測試
+
+```bash
+python3 -m http.server 8000     # 在專案根目錄
+# 瀏覽器開 http://localhost:8000 ，用 admin / admin123 登入（管理員：所有關卡解鎖、9999 點）
+```
+
+- 改到哪個頁面或遊戲，就實際點進去操作一次，電腦寬度和手機寬度（約 390px）都看。
+- 主控台（Console）不能有紅字錯誤。
+- 改甜心消消樂關卡難度：`node tools/ease-levels.js 起 迄 --measure` 量模擬玩家過關率，不要只憑感覺改數字。
+
+## 規範
+
+- **素材**：不能拿別的網站或遊戲的圖片、3D 模型、程式碼、角色（就算只是內部 DEMO 也不行）。可以參考版面和玩法，自己做。美術需求整理成清單給使用者，由使用者用 ChatGPT 等工具產圖。
+- **檔名**：新檔案一律用英文／數字命名（中文檔名在下載時會出問題）。
+- **換美術圖**：用同檔名覆蓋 `assets/candy/` 裡的檔案即可；圖片讀不到時遊戲會自動改用程式畫的版本。新圖要先去背、裁掉多餘透明邊、縮到跟舊圖差不多的尺寸再放。
+- **甜心消消樂點數**：首次過關 +20、每多一顆星 +10；道具和續關價格在 `match3.js` 最上面的 `BOOST`、`CONTINUE_PRICE`。
+- **風格**：按鈕和卡片用「實心陰影＋按下往下沉」的立體風格；顏色用 CSS 變數，四種主題（暖陽黃、櫻花粉、薄荷綠、夜空藍）都要能看。
+- **沒有伺服器**：點數、進度、討論區都只存在各自的瀏覽器裡，不要寫需要後端的功能；真的需要時先跟使用者討論。
