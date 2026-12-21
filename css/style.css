@@ -643,9 +643,9 @@ body.arcade-on .header,body.arcade-on .footer,body.arcade-on .side-tab{display:n
 .dr-mtxt{display:flex;flex-direction:column;min-width:0;line-height:1.25;pointer-events:none}
 .dr-mtxt b{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dr-mtxt small{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr-mbtn{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);box-shadow:0 3px 0 rgba(0,0,0,.3);font-size:16px;line-height:1;cursor:pointer;transition:transform .08s,box-shadow .08s}
-.dr-mbtn:active{transform:translateY(3px);box-shadow:0 0 0 rgba(0,0,0,.3)}
-.dr-mbtn.off{background:#b9b3c9}
+.dr-mbtn{flex:none;width:36px;height:36px;border:0;border-radius:11px;background:#fff;color:#2d1b4e;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 rgba(20,20,60,.35);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.dr-mbtn:active{transform:translateY(3px);box-shadow:none}
+.dr-mbtn.off{color:#b9a7c9}
 @media (max-width:600px){.dr-tip{bottom:calc(72px + env(safe-area-inset-bottom))}}
 @keyframes dr-pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
 

@@ -44,7 +44,11 @@ Games.drift = {
     const bgm = new Audio('assets/drift/bgm.mp3'); bgm.loop = true; bgm.volume = .5;
     const $mbtn = stage.querySelector('.dr-mbtn');
     const playBgm = () => { if (alive && music && bgm.paused && !document.hidden) bgm.play().catch(() => {}); };   // 瀏覽器規定要先點過畫面才能出聲，失敗就等下一次點擊
-    const showMusic = () => { $mbtn.textContent = music ? '🔊' : '🔇'; $mbtn.classList.toggle('off', !music); };
+    // 圖示跟甜心消消樂的音樂開關一樣：音符，關掉時加斜線
+    const showMusic = () => {
+      $mbtn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/>' + (music ? '' : '<path d="M3.5 3.5l17 17" stroke-width="2.8"/>') + '</svg>';
+      $mbtn.classList.toggle('off', !music);
+    };
     $mbtn.addEventListener('pointerdown', e => e.stopPropagation());   // 按音樂開關不要算成開車
     $mbtn.addEventListener('click', () => {
       music = !music; try { localStorage.setItem(MUSIC_KEY, music ? 'on' : 'off'); } catch {}

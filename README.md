@@ -223,7 +223,7 @@ data/accounts.csv   帳號清單
 車子、路、棒棒糖和甜筒樹都是程式用方塊、圓柱、圓錐組出來的，不需要任何模型檔或圖片。
 
 背景音樂：`assets/drift/bgm.mp3`（《Sugar Drift Grand Prix》，Music generated with ACE-Step AI），封面圖 `assets/drift/bgm_cover.jpg`。
-只在甜甜快遞畫面循環播放，離開就停；左下角顯示封面、歌名和作曲資訊，旁邊的 🔊 按鈕可以關掉音樂，設定記在瀏覽器（`mgp_drift_music`）。
+只在甜甜快遞畫面循環播放，離開就停；左下角顯示封面、歌名和作曲資訊，旁邊的音符按鈕（跟甜心消消樂的音樂開關同款）可以關掉音樂，設定記在瀏覽器（`mgp_drift_music`）。
 換曲子：用匯入工具覆蓋 `bgm.mp3`／`bgm_cover.jpg`，再改 `js/games/drift.js` 裡 `.dr-music` 的歌名文字。
 
 ## 遊戲頁
