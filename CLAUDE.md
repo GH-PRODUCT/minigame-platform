@@ -8,7 +8,13 @@
 ## 每次接到需求的流程
 
 1. **先拉最新版**：`git pull --rebase origin main`。其他人（或另一個 Claude）可能剛推過。
-2. 需求不清楚就先在回覆裡問一句，不要猜著改；一次處理一個需求。
+2. **新需求動手前一定要先確認**：先看相關程式（只讀、不改），然後用 **AskUserQuestion** 工具（Discord 上會變成按鈕）列出：
+   - 你理解的需求（一句話）
+   - 打算怎麼改（2～4 點，會動到哪些頁面／檔案）
+   - 不確定或需要對方決定的地方
+   選項給「✅ 照這樣做」和「✏️ 我要調整」。選調整就在回覆裡問要怎麼調、結束這一輪；選照做才開始改。
+   **可以跳過確認的情況**：提需求的人明講「直接做／不用確認」、同一個討論串裡已經確認過的需求在做後續小修正、純粹問問題不改檔案。
+   一次只處理一個需求；需求不清楚就問，不要猜著改。
 3. 修改 → 在本機測試（見下方「測試」）→ 確認瀏覽器主控台沒有錯誤。
 4. 有改到的 CSS／JS，要把 `index.html` 裡對應的 `?v=` 改成新的版本號（格式 `YYYYMMDD` 加一個字母，例如 `20261219a`），不然大家的瀏覽器會讀到舊快取。
 5. `git commit`（訊息用中文寫清楚改了什麼）→ `git push origin main`。直接推 main，不開分支、不開 PR。
@@ -16,10 +22,10 @@
 
 **不要做的事**：`git push --force`、改寫歷史、刪除分支或標記、改 `data/accounts.csv` 以外的帳號設定（要改帳號也要先問）。推送被拒時先 `git pull --rebase` 再推；遇到衝突就停下來在回覆裡說明，不要硬蓋。
 
-**少用 Bash、多用內建工具**（機器人有指令白名單，白名單外的指令都要人按核准）：
-- 看檔案用 **Read**，搜尋內容用 **Grep**，找檔案用 **Glob**；不要用 `cat`、`sed -n`、`grep`、`find`、`head` 指令來讀或搜。
-- 改檔案用 **Edit／Write**。
-- Bash 只用來跑 git、`node tools/…`、`node .shots/…`；一條指令做一件事，不要用 `;`、`&&` 串一堆，也不要碰 `/dev/null` 或專案以外的路徑。
+**權限（`.claude/settings.json`）**：一般指令都會直接放行；只有兩種例外——
+- **一律禁止**：強制推送、刪分支／標記、`git reset --hard`、`rm -rf`、`git config`、`curl`／`wget` 等連外網、碰到 `Claude-by-Discord`（機器人自己的資料夾）。被擋就換別的做法，不要繞過。
+- **會跳按鈕請人同意**：刪檔（`rm`、`git rm`）、`git checkout／restore／reset／stash／merge／rebase`、安裝套件（`npm install`、`npx`、`pip`）、改 `data/accounts.csv`、`CLAUDE.md`、`.claude/`。真的需要才做，並在動作前一句話說明為什麼。
+- 看檔案、搜尋、找檔案仍然優先用 **Read／Grep／Glob** 工具，改檔案用 **Edit／Write**；只在專案資料夾裡動作。
 
 ## 專案結構
 
@@ -37,7 +43,7 @@ assets/candy/              甜心消消樂美術（candy/ board/ fx/ ui/ map/ bg
 assets/arcade/             其他小遊戲封面、首頁橫幅
 tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js；check-page.mjs 網頁自測；import-asset.mjs 素材匯入；asset-info.mjs 看素材尺寸／長度
 data/accounts.csv          DEMO 帳號（A 帳號、B 密碼、C 初始點數、D 身分），密碼全是假的
-.claude/settings.json      機器人自動放行／禁止的指令清單（白名單）；要放寬或收緊權限改這裡
+.claude/settings.json      機器人的權限：一般指令放行，deny 一律禁止、ask 要人按同意；要調整權限改這裡
 docs/ROADMAP.md            後續規劃（寵物養成、探險、對戰、營運活動、接伺服器）；收到「照規劃做」的需求時先讀它
 ```
 
@@ -56,9 +62,8 @@ node tools/check-page.mjs play/candy --wait=3000     # 遊戲載入久一點就�
 
 - 改到哪個頁面或遊戲，就把那頁的路由丟進去測。截圖在 `.shots/`（不進 git），**用 Read 工具打開截圖親眼看一下**版面有沒有跑掉，電腦和手機都要看。
 - 結果要是「✓ 沒有主控台錯誤」；有錯就修到沒有再 commit。「讀不到的檔案」只是提醒，美術圖缺的時候遊戲會自動改用程式畫的版本。
-- 要實際操作（點按鈕、玩幾步）才看得出問題時，可以另外寫一段 Playwright 小程式放在 `.shots/`，不要 commit。**用 Write 工具建檔**（會自動放行），再 `node .shots/檔名.mjs` 執行；不要用 `cat > 檔案 <<EOF`、`echo >` 這類指令寫檔，那樣每次都要人按核准。
-  - 執行指令要**單純**：只打 `node .shots/檔名.mjs`，不要加 `$(...)`、反引號、`cd xx &&`、`| head` 之類，這些一律會跳審批。專案路徑在程式裡用 `process.cwd()` 取得（機器人就是在專案根目錄執行）。
-  - 改測試小程式也用 Edit 工具，不要用 `sed -i`。
+- 要實際操作（點按鈕、玩幾步）才看得出問題時，可以另外寫一段 Playwright 小程式放在 `.shots/`，不要 commit。**用 Write 工具建檔**，再 `node .shots/檔名.mjs` 執行。
+  - 專案路徑在程式裡用 `process.cwd()` 取得（機器人就是在專案根目錄執行）。
 - 工具跑不起來（找不到 Playwright 或瀏覽器）就在回覆裡說明，並請提需求的人自己開網頁確認；不要自己去安裝東西。
 - 手動看：`python3 -m http.server 8000` 後開 http://localhost:8000 ，用 admin / admin123 登入（管理員：所有關卡解鎖、9999 點）。
 - 改甜心消消樂關卡難度：`node tools/ease-levels.js 起 迄 --measure` 量模擬玩家過關率，不要只憑感覺改數字。
@@ -76,7 +81,7 @@ node tools/check-page.mjs play/candy --wait=3000     # 遊戲載入久一點就�
   node tools/import-asset.mjs .inbox/123/pop.wav assets/candy/sfx/pop.mp3 --sfx        # 短音效：去開頭靜音、音量一致化
   ```
   - 先用 Read 工具看一下圖片（音檔看不到，就照使用者描述），確認是要換哪一個；不確定就問，不要猜。
-  - 要看尺寸、是否透明、音檔長度和音量，用 `node tools/asset-info.mjs 檔案 [更多檔案]`，不要用 ffprobe、identify、file 這類指令（不在白名單裡，會跳審批）。
+  - 要看尺寸、是否透明、音檔長度和音量，用 `node tools/asset-info.mjs 檔案 [更多檔案]`，比 ffprobe 之類的指令好讀。
   - 角色、道具圖要透明背景。工具會提醒「來源圖沒有透明背景」，這時在回覆裡請使用者提供去背版本，不要自己硬去背。
   - 新增音效檔後，要在 `js/games/match3/sfx.js` 的 `FILES` 填上檔名才會播放（背景音樂 `bgm.mp3` 直接覆蓋即可）。
   - 換完照「測試」跑一次相關頁面；回覆裡寫清楚哪個檔案換成了什麼。

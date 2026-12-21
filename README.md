@@ -286,7 +286,7 @@ node tools/import-asset.mjs .inbox/123/new.png assets/candy/candy/candy_blue.png
 node tools/import-asset.mjs .inbox/123/song.wav assets/candy/sfx/bgm.mp3           # 轉 mp3、音量一致化
 ```
 
-`.claude/settings.json` 是 Discord 機器人（Claude）的指令白名單：一般的 git 拉取／提交／推送 main、跑 `tools/` 裡的腳本會自動放行；強制推送、刪分支等一律禁止；其他指令會在 Discord 討論串跳出按鈕讓提需求的人確認。
+`.claude/settings.json` 是 Discord 機器人（Claude）的權限設定：一般指令直接放行；`deny` 清單（強制推送、刪分支、`rm -rf`、連外網、碰機器人資料夾等）一律禁止；`ask` 清單（刪檔、安裝套件、改帳號檔／規則檔等）會在 Discord 討論串跳出按鈕讓人同意。另外 Claude 接到新需求時，會先用按鈕確認理解與做法，確認後才動手。
 
 ## 參考的網站架構（GAME HOURS）
 
