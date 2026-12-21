@@ -12,8 +12,8 @@ const Match3Sfx = (() => {
   // 背景音樂曲目：file 音檔、title 歌名、credit 作曲資訊、cover 封面（有 title 的會在畫面角落顯示歌曲資訊）
   // 換曲子：用匯入工具放新檔案，再改這裡；哪個畫面播哪首在 match3.js 的 trackFor()
   const TRACKS = {
-    menu: { file: 'bgm_menu.mp3', title: 'Sugar Crystal Garden Loop', credit: 'Music generated with ACE-Step AI', cover: 'bgm_menu.jpg' },  // 開始畫面、關卡地圖
-    ch1:  { file: 'bgm_ch1.mp3', title: 'Berry Sweet Village Loop', credit: 'Music generated with ACE-Step AI', cover: 'bgm_ch1.jpg' },    // 第 1 章（1–20 關）遊戲中
+    menu: { file: 'bgm_menu.mp3', title: 'Sugar Crystal Garden', credit: 'Music generated with ACE-Step AI', cover: 'bgm_menu.jpg' },  // 開始畫面、關卡地圖
+    ch1:  { file: 'bgm_ch1.mp3', title: 'Berry Sweet Village', credit: 'Music generated with ACE-Step AI', cover: 'bgm_ch1.jpg' },    // 第 1 章（1–20 關）遊戲中
     main: { file: 'bgm.mp3' }                                                                                                              // 其他關卡（原本的曲子，32 秒循環）
   };
   const BGM_VOL = .5;
