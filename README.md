@@ -149,8 +149,12 @@ tools/build-levels.js       把產生的關卡合併成 levels.js
 
 ### 音樂與音效
 
-- **背景音樂**：`assets/candy/sfx/bgm.mp3`，32 秒、120 BPM，頭尾接得起來，會無縫循環；只在甜心消消樂頁面播放，離開頁面或切換分頁會停。
-  原檔由 ChatGPT 製作，放進來前已經把高頻的「喀」聲柔化、音量調低（約 -20 LUFS）。換曲子：放新檔案並改 `sfx.js` 的 `BGM`，音量改 `BGM_VOL`。
+- **背景音樂**：依畫面換曲子，換畫面時淡出淡入；只在甜心消消樂頁面播放，離開頁面或切換分頁會停。曲目清單在 `sfx.js` 的 `TRACKS`，哪個畫面播哪首在 `match3.js` 的 `trackFor()`。
+  - 開始畫面、關卡地圖：`bgm_menu.mp3`（《Sugar Crystal Garden Loop》，Music generated with ACE-Step AI，封面 `bgm_menu.jpg`）
+  - 第 1 章（1–20 關）遊戲中：`bgm_ch1.mp3`（《Berry Sweet Village Loop》，Music generated with ACE-Step AI，封面 `bgm_ch1.jpg`）
+  - 其他關卡：原本的 `bgm.mp3`（32 秒、120 BPM 循環）
+  - 有歌名的曲子會在畫面左下角顯示封面、歌名和作曲資訊。
+  `bgm.mp3` 原檔由 ChatGPT 製作，放進來前已經把高頻的「喀」聲柔化、音量調低（約 -20 LUFS）。換曲子：用匯入工具放新檔案並改 `sfx.js` 的 `TRACKS`，音量改 `BGM_VOL`。
 - **音效**：用瀏覽器即時合成（`js/games/match3/sfx.js`），不需要音效檔。要換成正式音效：把檔案放進 `assets/candy/sfx/`，在 `sfx.js` 的 `FILES` 填上檔名（例如 `pop: 'pop.mp3'`）。
 - **開關**：地圖頁和遊戲中右上角有「🎵 音樂」「🔊 音效」兩個按鈕，可以分開關，設定會記在瀏覽器。
 - 瀏覽器規定要使用者先點過畫面才能出聲，所以第一次進頁面要點一下才會開始放音樂。

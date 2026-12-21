@@ -22,6 +22,15 @@
     return (Match3Sfx.hasMusic() ? `<button class="${cls} ${Match3Sfx.musicOn() ? '' : 'off'}" data-a="mus" title="背景音樂開關" aria-label="背景音樂開關">${musLabel()}</button>` : '') +
       `<button class="${cls} ${Match3Sfx.isOn() ? '' : 'off'}" data-a="snd" title="音效開關" aria-label="音效開關">${sndLabel()}</button>`;
   })();
+  // 背景音樂：哪個畫面播哪首（曲目清單在 sfx.js 的 TRACKS）
+  const hasSfx = () => typeof Match3Sfx !== 'undefined';
+  const trackFor = n => n <= 20 ? 'ch1' : 'main';           // 遊戲中：第 1 章（1–20 關）用專屬曲子，其他關卡用原本的
+  const setTrack = t => { if (hasSfx()) Match3Sfx.setTrack(t); };
+  // 歌曲資訊小卡（封面＋歌名＋作曲）；曲目沒有歌名就不顯示
+  const songCard = (t, cls) => {
+    const i = hasSfx() && Match3Sfx.trackInfo(t);
+    return i ? `<div class="bgm-card ${cls}">${i.cover ? `<img class="bgm-cover" src="${i.cover}" alt="" onerror="this.remove()">` : ''}<div class="bgm-txt"><b>🎵 《${i.title}》</b><small>${i.credit}</small></div></div>` : '';
+  };
   const bindSound = el => {
     const b = el.querySelector('[data-a=snd]'), m = el.querySelector('[data-a=mus]');
     if (b) b.onclick = () => { Match3Sfx.toggle(); b.innerHTML = sndLabel(); b.classList.toggle('off', !Match3Sfx.isOn()); sfx('click'); };
@@ -237,6 +246,7 @@
       const total = Object.values(P.stars).reduce((a, b) => a + b, 0);
       const maxOpen = isAdmin() ? 100 : Math.min(100, P.max);
       setStageBg(null);
+      setTrack('menu');
       // 側欄：標題、說明、星星數、開關（電腦版在左邊一欄，窄螢幕排在地圖上方）
       let html = `<aside class="m3-side">
         <h2 class="m3-title">${art('logo_title') ? `<img class="m3-logo" src="${artURL(ART_FILES.logo_title)}" alt="甜心消消樂">` : '🍬 甜心消消樂'}</h2>
@@ -256,7 +266,7 @@
         html += `</div></div>`;
       }
       html += `</div>`;
-      root.innerHTML = `<div class="m3-map">${html}</div>`;
+      root.innerHTML = `<div class="m3-map">${html}</div>${songCard('menu', 'm3-song-fixed')}`;
       root.classList.add('m3-wide');
       bindSound(root);
       root.querySelectorAll('.m3-node:not(.locked)').forEach(b => b.onclick = () => { sfx('click'); showIntro(+b.dataset.n); });
@@ -343,6 +353,7 @@
       if (pre.includes('plus3')) eng.addMoves(3);
       const preCells = eng.placeSpecials([...(pre.includes('rainbow') ? ['b'] : []), ...(pre.includes('combo') ? ['s', 'w'] : [])]);
       setStageBg(Math.ceil(n / 20));
+      setTrack(trackFor(n));
       // 試玩紀錄：結算時記過關／失敗；玩到一半離開（回地圖、重來、換頁、關分頁）記中途離開
       const startedAt = Date.now(); let logged = false, leftAtWin = null;
       const logPlay = r => { if (logged || typeof Match3PlayLog === 'undefined') return; if (r === 'quit' && eng.over && !eng.won) r = 'lose'; else if (r === 'quit' && (eng.over || !eng.movesUsed)) return; logged = true; Match3PlayLog.record(Store.current()?.account, n, eng, r, startedAt, leftAtWin); };
@@ -350,6 +361,7 @@
       window.addEventListener('pagehide', onHide);
       root.innerHTML = `
         <div class="m3-game">
+          ${songCard(trackFor(n), 'm3-song-fixed')}
           <div class="m3-corner">${soundBtn()}<button class="round-btn" data-a="retry" title="重來這一關" aria-label="重來"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
           <div class="m3-head">
             <span class="sugar-score-label">目前分數</span><div class="m3-bigscore" id="m3-score">0</div>
@@ -855,7 +867,7 @@
     }
 
     root.innerHTML = '<div class="m3-loading">糖果準備中…</div>';
-    if (typeof Match3Sfx !== 'undefined') Match3Sfx.enter();
+    if (hasSfx()) Match3Sfx.enter('menu');
     loadArt().then(() => { if (alive) { cache.clear(); showMap(); } });
     return () => { alive = false; pathObserver.disconnect(); game?.destroy(); if (typeof Match3Sfx !== 'undefined') Match3Sfx.leave(); timers.forEach(clearTimeout); stage.classList.remove('m3-stage'); setStageBg(null); };
   }
@@ -875,10 +887,16 @@
       dialog.innerHTML = '<h2>玩法說明</h2><form method="dialog"><button class="btn gold">知道了</button></form>';
       dialog.querySelector('form').before(rule);
       screen.append(dialog);
-      screen.insertAdjacentHTML('beforeend', '<button type="button" class="sugar-info">玩法說明</button><div class="m3-corner">'+soundBtn()+'</div>');
+      screen.insertAdjacentHTML('beforeend', '<button type="button" class="sugar-info">玩法說明</button><div class="m3-corner">'+soundBtn()+'</div>'+songCard('menu', 'm3-song-fixed'));
       screen.querySelector('.sugar-info').onclick = () => dialog.showModal();
       screen.querySelector('#go').textContent = '開始冒險';
       bindSound(screen);
+      // 開始畫面就放主選單音樂；還沒按「開始冒險」就離開時要停掉（進遊戲後由 mount 的收尾負責）
+      if (hasSfx()) {
+        Match3Sfx.enter('menu');
+        const onHash = () => { if (location.hash !== '#/play/candy') { window.removeEventListener('hashchange', onHash); Match3Sfx.leave(); } };
+        window.addEventListener('hashchange', onHash);
+      }
     },
     mount
   };

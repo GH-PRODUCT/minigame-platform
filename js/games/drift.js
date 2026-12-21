@@ -24,9 +24,9 @@ Games.drift = {
       <div class="dr-score" id="drScore">0</div>
       <div class="dr-best" id="drBest"></div>
       <div class="dr-tip" id="drTip">按住往右，放開往左</div>
-      <div class="dr-music">
-        <img class="dr-mcover" src="assets/drift/bgm_cover.jpg" alt="" onerror="this.remove()">
-        <div class="dr-mtxt"><b>🎵 《Sugar Drift Grand Prix》</b><small>Music generated with ACE-Step AI</small></div>
+      <div class="bgm-card dr-music">
+        <img class="bgm-cover" src="assets/drift/bgm_cover.jpg" alt="" onerror="this.remove()">
+        <div class="bgm-txt"><b>🎵 《Sugar Drift Grand Prix》</b><small>Music generated with ACE-Step AI</small></div>
       </div>
       <div class="dr-load" id="drLoad">載入中…</div></div>`;
     const wrap = stage.querySelector('.dr-wrap'), cv = stage.querySelector('.dr-cv');

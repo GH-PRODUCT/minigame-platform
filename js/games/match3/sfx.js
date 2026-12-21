@@ -1,6 +1,6 @@
 // 甜心消消樂：音效（用瀏覽器 Web Audio 即時合成，不需要音效檔）
 // 想換成正式音效檔：把檔案放進 assets/candy/sfx/，再把檔名填進下面 FILES（例如 pop: 'pop.mp3'），有填的就改播檔案
-// 背景音樂：assets/candy/sfx/bgm.mp3（32 秒無縫循環，120 BPM）；只在甜心消消樂頁面播放
+// 背景音樂：依畫面換曲子（見下面 TRACKS）；只在甜心消消樂頁面播放，換畫面時淡出淡入
 // 音樂和音效各有開關，設定記在瀏覽器
 const Match3Sfx = (() => {
   const BASE = 'assets/candy/sfx/';
@@ -9,12 +9,19 @@ const Match3Sfx = (() => {
     // bomb: 'bomb.mp3', ice: 'ice.mp3', lock: 'lock.mp3', jelly: 'jelly.mp3', collect: 'collect.mp3', cheer: 'cheer.mp3',
     // shuffle: 'shuffle.mp3', rush: 'rush.mp3', win: 'win.mp3', lose: 'lose.mp3', star: 'star.mp3', click: 'click.mp3'
   };
-  const BGM = 'bgm.mp3';     // 換曲子：放新檔案並改這裡；設成 null 就沒有背景音樂
+  // 背景音樂曲目：file 音檔、title 歌名、credit 作曲資訊、cover 封面（有 title 的會在畫面角落顯示歌曲資訊）
+  // 換曲子：用匯入工具放新檔案，再改這裡；哪個畫面播哪首在 match3.js 的 trackFor()
+  const TRACKS = {
+    menu: { file: 'bgm_menu.mp3', title: 'Sugar Crystal Garden Loop', credit: 'Music generated with ACE-Step AI', cover: 'bgm_menu.jpg' },  // 開始畫面、關卡地圖
+    ch1:  { file: 'bgm_ch1.mp3', title: 'Berry Sweet Village Loop', credit: 'Music generated with ACE-Step AI', cover: 'bgm_ch1.jpg' },    // 第 1 章（1–20 關）遊戲中
+    main: { file: 'bgm.mp3' }                                                                                                              // 其他關卡（原本的曲子，32 秒循環）
+  };
   const BGM_VOL = .5;
   const KEY = 'mgp_m3_sound', KEY_MUSIC = 'mgp_m3_music';
 
   let ctx = null, master = null, on = true, music = true, active = false;
-  let bgmGain = null, bgmBuf = null, bgmLoading = null, bgmSrc = null, loopStart = 0, loopEnd = 0;
+  let track = 'menu', bgm = null;                     // bgm = 正在播的 { src, gain, track }
+  const songs = {}, loading = {};                     // 已解碼的曲子 { buf, loopStart, loopEnd }
   try { on = localStorage.getItem(KEY) !== 'off'; music = localStorage.getItem(KEY_MUSIC) !== 'off'; } catch {}
   const buffers = {};
 
@@ -23,7 +30,6 @@ const Match3Sfx = (() => {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
       ctx = new AC(); master = ctx.createGain(); master.gain.value = .55;
       const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
-      bgmGain = ctx.createGain(); bgmGain.gain.value = 0; bgmGain.connect(ctx.destination);
       for (const [k, f] of Object.entries(FILES)) fetch(BASE + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctx.decodeAudioData(b)).then(buf => { buffers[k] = buf; }).catch(() => {});
     }
     if (ctx.state === 'suspended') ctx.resume();
@@ -91,42 +97,55 @@ const Match3Sfx = (() => {
   }
 
   /* ---------- 背景音樂（用 Web Audio 播放，循環接縫不會有空白） ---------- */
-  function loadBgm() {
-    if (bgmBuf || bgmLoading || !BGM) return bgmLoading;
-    bgmLoading = fetch(BASE + BGM).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => ctx.decodeAudioData(b)).then(buf => {
+  function loadSong(t) {
+    if (songs[t] || loading[t] || !TRACKS[t]) return loading[t];
+    loading[t] = fetch(BASE + TRACKS[t].file).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => ctx.decodeAudioData(b)).then(buf => {
       // MP3 解碼後頭尾可能多出一小段靜音，找出真正的開頭和結尾當循環點
       const d = buf.getChannelData(0), sr = buf.sampleRate, lim = Math.min(d.length, sr * .2);
       let a = 0; while (a < lim && Math.abs(d[a]) < 1e-4) a++;
       let z = d.length - 1; while (z > d.length - lim && Math.abs(d[z]) < 1e-4) z--;
-      bgmBuf = buf; loopStart = a / sr; loopEnd = (z + 1) / sr;
-    }).catch(() => { bgmLoading = null; });
-    return bgmLoading;
+      songs[t] = { buf, loopStart: a / sr, loopEnd: (z + 1) / sr };
+    }).catch(() => { loading[t] = null; });
+    return loading[t];
   }
   function startBgm() {
-    if (!BGM || !music || !active || !ensure() || bgmSrc) return;
-    loadBgm()?.then(() => {
-      if (!bgmBuf || !music || !active || bgmSrc) return;
-      bgmSrc = ctx.createBufferSource(); bgmSrc.buffer = bgmBuf; bgmSrc.loop = true;
-      bgmSrc.loopStart = loopStart; bgmSrc.loopEnd = loopEnd; bgmSrc.connect(bgmGain);
-      const t = ctx.currentTime; bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setValueAtTime(0, t); bgmGain.gain.linearRampToValueAtTime(BGM_VOL, t + 1.2);
-      bgmSrc.start(t, loopStart);
+    if (!TRACKS[track] || !music || !active || !ensure() || bgm) return;
+    const want = track;
+    loadSong(want)?.then(() => {
+      const s = songs[want];
+      if (!s || !music || !active || bgm || track !== want) return;
+      const src = ctx.createBufferSource(), gain = ctx.createGain();
+      src.buffer = s.buf; src.loop = true; src.loopStart = s.loopStart; src.loopEnd = s.loopEnd;
+      src.connect(gain); gain.connect(ctx.destination);
+      const t = ctx.currentTime; gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(BGM_VOL, t + 1.2);
+      src.start(t, s.loopStart);
+      bgm = { src, gain, track: want };
     });
   }
   function stopBgm() {
-    if (!bgmSrc) return;
-    const s = bgmSrc, t = ctx.currentTime; bgmSrc = null;
-    bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setValueAtTime(bgmGain.gain.value, t); bgmGain.gain.linearRampToValueAtTime(0, t + .4);
-    s.stop(t + .45);
+    if (!bgm) return;
+    const { src, gain } = bgm, t = ctx.currentTime; bgm = null;
+    gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + .4);
+    src.stop(t + .45);
+  }
+  // 換畫面時呼叫：曲子不同才淡出舊的、淡入新的；同一首就繼續播
+  function setTrack(t) {
+    if (!TRACKS[t] || t === track) return;
+    track = t;
+    if (bgm && bgm.track !== t) stopBgm();
+    if (ctx && ctx.state === 'running') startBgm();
   }
   // 進出甜心消消樂頁面時呼叫：只有在遊戲頁面才放音樂
-  function enter() { active = true; if (ctx && ctx.state === 'running') startBgm(); }
+  function enter(t) { if (t) setTrack(t); active = true; if (ctx && ctx.state === 'running') startBgm(); }
   function leave() { active = false; stopBgm(); }
+  const trackInfo = t => { const i = TRACKS[t]; return i && i.title ? { title: i.title, credit: i.credit || '', cover: i.cover ? BASE + i.cover : '' } : null; };
 
   function setOn(v) { on = v; try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch {} if (v) ensure(); }
   function setMusic(v) { music = v; try { localStorage.setItem(KEY_MUSIC, v ? 'on' : 'off'); } catch {} if (v) startBgm(); else stopBgm(); }
   return {
     play, isOn: () => on, setOn, toggle: () => setOn(!on),
-    musicOn: () => music, setMusic, toggleMusic: () => setMusic(!music), hasMusic: () => !!BGM,
-    enter, leave, startBgm, stopBgm, musicPlaying: () => !!bgmSrc
+    musicOn: () => music, setMusic, toggleMusic: () => setMusic(!music), hasMusic: () => Object.keys(TRACKS).length > 0,
+    enter, leave, startBgm, stopBgm, setTrack, trackInfo, musicPlaying: () => !!bgm,
+    current: () => ({ track, playing: bgm ? bgm.track : null, active })   // 自動測試用
   };
 })();
