@@ -261,6 +261,10 @@ Games.xxx = {
 ```
 2. 在 `index.html` 的 `js/app.js` 前加一行 `<script src="js/games/xxx.js"></script>`。
 
+## 後續規劃
+
+寵物養成、探險、對戰、營運活動和接伺服器的規劃，見 [docs/ROADMAP.md](docs/ROADMAP.md)。
+
 ## 開發用自測工具
 
 網頁本身不用安裝任何東西；只有想自動截圖檢查時才需要：

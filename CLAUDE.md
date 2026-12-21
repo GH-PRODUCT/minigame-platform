@@ -33,6 +33,7 @@ assets/arcade/             其他小遊戲封面、首頁橫幅
 tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js；check-page.mjs 網頁自測
 data/accounts.csv          DEMO 帳號（A 帳號、B 密碼、C 初始點數、D 身分），密碼全是假的
 .claude/settings.json      機器人自動放行／禁止的指令清單（白名單）；要放寬或收緊權限改這裡
+docs/ROADMAP.md            後續規劃（寵物養成、探險、對戰、營運活動、接伺服器）；收到「照規劃做」的需求時先讀它
 ```
 
 詳細說明在 `README.md`；功能有變動時順手更新 README。
