@@ -24,6 +24,11 @@ Games.drift = {
       <div class="dr-score" id="drScore">0</div>
       <div class="dr-best" id="drBest"></div>
       <div class="dr-tip" id="drTip">按住往右，放開往左</div>
+      <div class="dr-music">
+        <img class="dr-mcover" src="assets/drift/bgm_cover.jpg" alt="" onerror="this.remove()">
+        <div class="dr-mtxt"><b>🎵 《Sugar Drift Grand Prix》</b><small>Music generated with ACE-Step AI</small></div>
+        <button class="dr-mbtn" type="button" aria-label="背景音樂開關"></button>
+      </div>
       <div class="dr-load" id="drLoad">載入中…</div></div>`;
     const wrap = stage.querySelector('.dr-wrap'), cv = stage.querySelector('.dr-cv');
     const $score = stage.querySelector('#drScore'), $tip = stage.querySelector('#drTip'), $best = stage.querySelector('#drBest');
@@ -32,6 +37,24 @@ Games.drift = {
     $best.textContent = best ? `最佳 ${best} 分` : '';
     const sfx = (n, a) => { if (typeof Match3Sfx !== 'undefined') Match3Sfx.play(n, a); };
     let cheered = false, alive = true, raf = 0, cleanupFns = [];
+
+    /* ---------- 背景音樂：只在這個遊戲頁面循環播放，離開就停；開關記在瀏覽器 ---------- */
+    const MUSIC_KEY = 'mgp_drift_music';
+    let music = true; try { music = localStorage.getItem(MUSIC_KEY) !== 'off'; } catch {}
+    const bgm = new Audio('assets/drift/bgm.mp3'); bgm.loop = true; bgm.volume = .5;
+    const $mbtn = stage.querySelector('.dr-mbtn');
+    const playBgm = () => { if (alive && music && bgm.paused && !document.hidden) bgm.play().catch(() => {}); };   // 瀏覽器規定要先點過畫面才能出聲，失敗就等下一次點擊
+    const showMusic = () => { $mbtn.textContent = music ? '🔊' : '🔇'; $mbtn.classList.toggle('off', !music); };
+    $mbtn.addEventListener('pointerdown', e => e.stopPropagation());   // 按音樂開關不要算成開車
+    $mbtn.addEventListener('click', () => {
+      music = !music; try { localStorage.setItem(MUSIC_KEY, music ? 'on' : 'off'); } catch {}
+      showMusic(); if (music) playBgm(); else bgm.pause();
+    });
+    const onVis = () => { if (document.hidden) bgm.pause(); else playBgm(); };
+    document.addEventListener('visibilitychange', onVis);
+    wrap.addEventListener('pointerdown', playBgm); window.addEventListener('keydown', playBgm);
+    cleanupFns.push(() => { bgm.pause(); bgm.removeAttribute('src'); bgm.load(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('keydown', playBgm); });
+    showMusic(); playBgm();
 
     loadDriftThree().then(T => {
       if (!alive) return;
