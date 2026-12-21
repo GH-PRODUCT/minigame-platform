@@ -30,21 +30,27 @@ js/vendor/                 three.js（MIT）；three.min.js 給網址開啟、th
 js/pet/                    電子寵物兔吉（tuji-pet.js 使用者自己修過輪廓，改動要最小、只新增不改舊的）
 assets/candy/              甜心消消樂美術（candy/ board/ fx/ ui/ map/ bg/ brand/ text/ sfx/）
 assets/arcade/             其他小遊戲封面、首頁橫幅
-tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js
+tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js；check-page.mjs 網頁自測
 data/accounts.csv          DEMO 帳號（A 帳號、B 密碼、C 初始點數、D 身分），密碼全是假的
+.claude/settings.json      機器人自動放行／禁止的指令清單（白名單）；要放寬或收緊權限改這裡
 ```
 
 詳細說明在 `README.md`；功能有變動時順手更新 README。
 
 ## 測試
 
+用自測工具（會自己開本機伺服器、用 admin 登入、在電腦 1280px 與手機 390px 各開一次頁面、截圖並抓主控台錯誤）：
+
 ```bash
-python3 -m http.server 8000     # 在專案根目錄
-# 瀏覽器開 http://localhost:8000 ，用 admin / admin123 登入（管理員：所有關卡解鎖、9999 點）
+node tools/check-page.mjs "#/games" "#/play/snake"   # 測指定頁面；不給就測首頁
+node tools/check-page.mjs "#/play/candy" --wait=3000  # 遊戲載入久一點就加長等待
 ```
 
-- 改到哪個頁面或遊戲，就實際點進去操作一次，電腦寬度和手機寬度（約 390px）都看。
-- 主控台（Console）不能有紅字錯誤。
+- 改到哪個頁面或遊戲，就把那頁的路由丟進去測。截圖在 `.shots/`（不進 git），**用 Read 工具打開截圖親眼看一下**版面有沒有跑掉，電腦和手機都要看。
+- 結果要是「✓ 沒有主控台錯誤」；有錯就修到沒有再 commit。「讀不到的檔案」只是提醒，美術圖缺的時候遊戲會自動改用程式畫的版本。
+- 要實際操作（點按鈕、玩幾步）才看得出問題時，可以另外寫一段 Playwright 小程式，放在 `.shots/` 裡跑，不要 commit。
+- 工具跑不起來（找不到 Playwright 或瀏覽器）就在回覆裡說明，並請提需求的人自己開網頁確認；不要自己去安裝東西。
+- 手動看：`python3 -m http.server 8000` 後開 http://localhost:8000 ，用 admin / admin123 登入（管理員：所有關卡解鎖、9999 點）。
 - 改甜心消消樂關卡難度：`node tools/ease-levels.js 起 迄 --measure` 量模擬玩家過關率，不要只憑感覺改數字。
 
 ## 規範

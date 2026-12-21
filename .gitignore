@@ -2,3 +2,5 @@
 Thumbs.db
 .vscode/
 tools/levels-out/
+node_modules/
+.shots/

@@ -1,0 +1,11 @@
+{
+  "name": "minigame-platform",
+  "private": true,
+  "description": "小遊戲平台 DEMO；網頁本身不需要安裝任何東西，這裡只放開發用的自測工具",
+  "scripts": {
+    "check": "node tools/check-page.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

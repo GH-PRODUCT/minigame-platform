@@ -255,6 +255,18 @@ Games.xxx = {
 ```
 2. 在 `index.html` 的 `js/app.js` 前加一行 `<script src="js/games/xxx.js"></script>`。
 
+## 開發用自測工具
+
+網頁本身不用安裝任何東西；只有想自動截圖檢查時才需要：
+
+```bash
+npm install
+npx playwright install chromium            # 第一次才要
+node tools/check-page.mjs "#/games" "#/shop" # 電腦＋手機寬度各截一張到 .shots/，並列出主控台錯誤
+```
+
+`.claude/settings.json` 是 Discord 機器人（Claude）的指令白名單：一般的 git 拉取／提交／推送 main、跑 `tools/` 裡的腳本會自動放行；強制推送、刪分支等一律禁止；其他指令會在 Discord 討論串跳出按鈕讓提需求的人確認。
+
 ## 參考的網站架構（GAME HOURS）
 
 頁首導覽（最新消息 / 遊戲大廳 / 儲值中心 / 客服中心 / 會員中心 + 登入）→ 首頁輪播橫幅 → 推薦遊戲（含「敬請期待」佔位）→ 優惠商品 → 頁尾；
