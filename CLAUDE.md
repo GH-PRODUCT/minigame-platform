@@ -3,16 +3,18 @@
 這是公司內部的小遊戲平台 DEMO（純前端，沒有伺服器），放在 GitHub Pages 上給同事看。
 需求大多從 Discord 頻道來，由 Claude 統一修改並推到 GitHub。回覆一律用**繁體中文**，口吻簡潔、說人話。
 
+**你在 Discord 機器人裡執行時**：你的文字回覆會由機器人自動貼到該需求的 Discord 討論串，不需要也沒有「發 Discord 訊息」的工具。下面說「在 Discord 問／回覆」，就是直接寫在你的回覆裡；需要對方回答時，問完就結束這一輪，對方會在同一個討論串回你。
+
 ## 每次接到需求的流程
 
 1. **先拉最新版**：`git pull --rebase origin main`。其他人（或另一個 Claude）可能剛推過。
-2. 需求不清楚就先在 Discord 問一句，不要猜著改；一次處理一個需求。
+2. 需求不清楚就先在回覆裡問一句，不要猜著改；一次處理一個需求。
 3. 修改 → 在本機測試（見下方「測試」）→ 確認瀏覽器主控台沒有錯誤。
 4. 有改到的 CSS／JS，要把 `index.html` 裡對應的 `?v=` 改成新的版本號（格式 `YYYYMMDD` 加一個字母，例如 `20261219a`），不然大家的瀏覽器會讀到舊快取。
 5. `git commit`（訊息用中文寫清楚改了什麼）→ `git push origin main`。直接推 main，不開分支、不開 PR。
-6. 在 Discord 回覆：改了什麼（2～4 點）、網頁網址 https://gh-product.github.io/minigame-platform/ ，並提醒「GitHub Pages 約 1～2 分鐘後更新，看不到就重新整理」。
+6. 最後的回覆（會直接顯示在 Discord）：改了什麼（2～4 點）、網頁網址 https://gh-product.github.io/minigame-platform/ ，並提醒「GitHub Pages 約 1～2 分鐘後更新，看不到就重新整理」。
 
-**不要做的事**：`git push --force`、改寫歷史、刪除分支或標記、改 `data/accounts.csv` 以外的帳號設定（要改帳號也要先問）。推送被拒時先 `git pull --rebase` 再推；遇到衝突就停下來在 Discord 說明，不要硬蓋。
+**不要做的事**：`git push --force`、改寫歷史、刪除分支或標記、改 `data/accounts.csv` 以外的帳號設定（要改帳號也要先問）。推送被拒時先 `git pull --rebase` 再推；遇到衝突就停下來在回覆裡說明，不要硬蓋。
 
 ## 專案結構
 
