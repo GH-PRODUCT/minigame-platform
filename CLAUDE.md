@@ -48,7 +48,7 @@ node tools/check-page.mjs "#/play/candy" --wait=3000  # 遊戲載入久一點就
 
 - 改到哪個頁面或遊戲，就把那頁的路由丟進去測。截圖在 `.shots/`（不進 git），**用 Read 工具打開截圖親眼看一下**版面有沒有跑掉，電腦和手機都要看。
 - 結果要是「✓ 沒有主控台錯誤」；有錯就修到沒有再 commit。「讀不到的檔案」只是提醒，美術圖缺的時候遊戲會自動改用程式畫的版本。
-- 要實際操作（點按鈕、玩幾步）才看得出問題時，可以另外寫一段 Playwright 小程式，放在 `.shots/` 裡跑，不要 commit。
+- 要實際操作（點按鈕、玩幾步）才看得出問題時，可以另外寫一段 Playwright 小程式放在 `.shots/`，不要 commit。**用 Write 工具建檔**（會自動放行），再 `node .shots/檔名.mjs` 執行；不要用 `cat > 檔案 <<EOF`、`echo >` 這類指令寫檔，那樣每次都要人按核准。
 - 工具跑不起來（找不到 Playwright 或瀏覽器）就在回覆裡說明，並請提需求的人自己開網頁確認；不要自己去安裝東西。
 - 手動看：`python3 -m http.server 8000` 後開 http://localhost:8000 ，用 admin / admin123 登入（管理員：所有關卡解鎖、9999 點）。
 - 改甜心消消樂關卡難度：`node tools/ease-levels.js 起 迄 --measure` 量模擬玩家過關率，不要只憑感覺改數字。
