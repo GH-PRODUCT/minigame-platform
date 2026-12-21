@@ -30,7 +30,7 @@ js/vendor/                 three.js（MIT）；three.min.js 給網址開啟、th
 js/pet/                    電子寵物兔吉（tuji-pet.js 使用者自己修過輪廓，改動要最小、只新增不改舊的）
 assets/candy/              甜心消消樂美術（candy/ board/ fx/ ui/ map/ bg/ brand/ text/ sfx/）
 assets/arcade/             其他小遊戲封面、首頁橫幅
-tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js；check-page.mjs 網頁自測；import-asset.mjs 素材匯入
+tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js；check-page.mjs 網頁自測；import-asset.mjs 素材匯入；asset-info.mjs 看素材尺寸／長度
 data/accounts.csv          DEMO 帳號（A 帳號、B 密碼、C 初始點數、D 身分），密碼全是假的
 .claude/settings.json      機器人自動放行／禁止的指令清單（白名單）；要放寬或收緊權限改這裡
 docs/ROADMAP.md            後續規劃（寵物養成、探險、對戰、營運活動、接伺服器）；收到「照規劃做」的需求時先讀它
@@ -43,9 +43,11 @@ docs/ROADMAP.md            後續規劃（寵物養成、探險、對戰、營�
 用自測工具（會自己開本機伺服器、用 admin 登入、在電腦 1280px 與手機 390px 各開一次頁面、截圖並抓主控台錯誤）：
 
 ```bash
-node tools/check-page.mjs "#/games" "#/play/snake"   # 測指定頁面；不給就測首頁
-node tools/check-page.mjs "#/play/candy" --wait=3000  # 遊戲載入久一點就加長等待
+node tools/check-page.mjs games play/snake          # 測指定頁面（路由不用加 #）；不給就測首頁
+node tools/check-page.mjs play/candy --wait=3000     # 遊戲載入久一點就加長等待
 ```
+
+- 路由直接寫 `play/snake`，不要寫成 `/play/snake`（Windows 的 Git Bash 會把開頭的 / 轉成路徑），也不要在前面加 `MSYS_NO_PATHCONV=1` 之類的設定。
 
 - 改到哪個頁面或遊戲，就把那頁的路由丟進去測。截圖在 `.shots/`（不進 git），**用 Read 工具打開截圖親眼看一下**版面有沒有跑掉，電腦和手機都要看。
 - 結果要是「✓ 沒有主控台錯誤」；有錯就修到沒有再 commit。「讀不到的檔案」只是提醒，美術圖缺的時候遊戲會自動改用程式畫的版本。
@@ -69,6 +71,7 @@ node tools/check-page.mjs "#/play/candy" --wait=3000  # 遊戲載入久一點就
   node tools/import-asset.mjs .inbox/123/pop.wav assets/candy/sfx/pop.mp3 --sfx        # 短音效：去開頭靜音、音量一致化
   ```
   - 先用 Read 工具看一下圖片（音檔看不到，就照使用者描述），確認是要換哪一個；不確定就問，不要猜。
+  - 要看尺寸、是否透明、音檔長度和音量，用 `node tools/asset-info.mjs 檔案 [更多檔案]`，不要用 ffprobe、identify、file 這類指令（不在白名單裡，會跳審批）。
   - 角色、道具圖要透明背景。工具會提醒「來源圖沒有透明背景」，這時在回覆裡請使用者提供去背版本，不要自己硬去背。
   - 新增音效檔後，要在 `js/games/match3/sfx.js` 的 `FILES` 填上檔名才會播放（背景音樂 `bgm.mp3` 直接覆蓋即可）。
   - 換完照「測試」跑一次相關頁面；回覆裡寫清楚哪個檔案換成了什麼。

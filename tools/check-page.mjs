@@ -5,7 +5,7 @@
 // 用法（在專案根目錄）：
 //   node tools/check-page.mjs                       → 測首頁
 //   node tools/check-page.mjs "#/games" "#/shop"    → 測指定頁面（hash 路由）
-//   node tools/check-page.mjs "#/play/snake" --wait=3000
+//   node tools/check-page.mjs play/snake --wait=3000     （不加 # 也可以；Windows 上建議這樣寫）
 //   選項：--no-login 不登入（預設用 admin / admin123 登入）
 //         --wait=毫秒  每頁載入後等多久再截圖（預設 1500）
 //         --only=desktop 或 --only=mobile
@@ -27,7 +27,9 @@ const flag = (name, def) => {
   if (!hit) return def;
   return hit.includes('=') ? hit.split('=').slice(1).join('=') : true;
 };
-const routes = args.filter((a) => !a.startsWith('--'));
+// 路由可寫成 "#/play/drift" 或 "play/drift"。Windows 的 Git Bash 會把 "/play/drift" 誤轉成
+// "C:/Program Files/Git/play/drift"，這裡把那段前綴去掉。
+const routes = args.filter((a) => !a.startsWith('--')).map((a) => a.replace(/^[A-Za-z]:[\\/].*?[\\/]Git[\\/]/i, '/'));
 if (routes.length === 0) routes.push('#/');
 const login = !flag('no-login', false);
 const waitMs = Number(flag('wait', 1500));
