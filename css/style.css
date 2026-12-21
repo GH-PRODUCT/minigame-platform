@@ -643,7 +643,7 @@ body.arcade-on .header,body.arcade-on .footer,body.arcade-on .side-tab{display:n
 .dr-mtxt{display:flex;flex-direction:column;min-width:0;line-height:1.25;pointer-events:none}
 .dr-mtxt b{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dr-mtxt small{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr-mbtn{flex:none;width:36px;height:36px;border:0;border-radius:11px;background:#fff;color:#2d1b4e;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 rgba(20,20,60,.35);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.dr-mbtn{flex:none;pointer-events:auto;width:42px;height:42px;border:0;border-radius:14px;background:#fff;color:#2d1b4e;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 rgba(20,20,60,.35);cursor:pointer;transition:transform .08s,box-shadow .08s}
 .dr-mbtn:active{transform:translateY(3px);box-shadow:none}
 .dr-mbtn.off{color:#b9a7c9}
 @media (max-width:600px){.dr-tip{bottom:calc(72px + env(safe-area-inset-bottom))}}

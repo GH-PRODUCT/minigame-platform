@@ -27,7 +27,6 @@ Games.drift = {
       <div class="dr-music">
         <img class="dr-mcover" src="assets/drift/bgm_cover.jpg" alt="" onerror="this.remove()">
         <div class="dr-mtxt"><b>🎵 《Sugar Drift Grand Prix》</b><small>Music generated with ACE-Step AI</small></div>
-        <button class="dr-mbtn" type="button" aria-label="背景音樂開關"></button>
       </div>
       <div class="dr-load" id="drLoad">載入中…</div></div>`;
     const wrap = stage.querySelector('.dr-wrap'), cv = stage.querySelector('.dr-cv');
@@ -42,7 +41,12 @@ Games.drift = {
     const MUSIC_KEY = 'mgp_drift_music';
     let music = true; try { music = localStorage.getItem(MUSIC_KEY) !== 'off'; } catch {}
     const bgm = new Audio('assets/drift/bgm.mp3'); bgm.loop = true; bgm.volume = .5;
-    const $mbtn = stage.querySelector('.dr-mbtn');
+    // 音樂開關放在右上角的視窗按鈕列（放大、關閉的左邊）；找不到按鈕列就放在歌曲資訊旁邊
+    const $mbtn = document.createElement('button');
+    $mbtn.type = 'button'; $mbtn.className = 'dr-mbtn'; $mbtn.title = '背景音樂開關'; $mbtn.setAttribute('aria-label', $mbtn.title);
+    const bar = stage.closest('.arcade')?.querySelector('.arcade-bar');
+    if (bar) bar.insertBefore($mbtn, bar.querySelector('.mini-expand') || bar.querySelector('#arcBack'));
+    else stage.querySelector('.dr-music').appendChild($mbtn);
     const playBgm = () => { if (alive && music && bgm.paused && !document.hidden) bgm.play().catch(() => {}); };   // 瀏覽器規定要先點過畫面才能出聲，失敗就等下一次點擊
     // 圖示跟甜心消消樂的音樂開關一樣：音符，關掉時加斜線
     const showMusic = () => {
@@ -53,11 +57,12 @@ Games.drift = {
     $mbtn.addEventListener('click', () => {
       music = !music; try { localStorage.setItem(MUSIC_KEY, music ? 'on' : 'off'); } catch {}
       showMusic(); if (music) playBgm(); else bgm.pause();
+      $mbtn.blur();   // 不留焦點，免得之後按空白鍵開車時又切換音樂
     });
     const onVis = () => { if (document.hidden) bgm.pause(); else playBgm(); };
     document.addEventListener('visibilitychange', onVis);
     wrap.addEventListener('pointerdown', playBgm); window.addEventListener('keydown', playBgm);
-    cleanupFns.push(() => { bgm.pause(); bgm.removeAttribute('src'); bgm.load(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('keydown', playBgm); });
+    cleanupFns.push(() => { $mbtn.remove(); bgm.pause(); bgm.removeAttribute('src'); bgm.load(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('keydown', playBgm); });
     showMusic(); playBgm();
 
     loadDriftThree().then(T => {
