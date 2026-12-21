@@ -270,9 +270,16 @@ Games.xxx = {
 網頁本身不用安裝任何東西；只有想自動截圖檢查時才需要：
 
 ```bash
-npm install
+npm install                                # 第一次、或 package.json 有更新時
 npx playwright install chromium            # 第一次才要
 node tools/check-page.mjs "#/games" "#/shop" # 電腦＋手機寬度各截一張到 .shots/，並列出主控台錯誤
+```
+
+在 Discord 換素材：提需求時附上圖片或音檔（`/prompt` 的 file 欄位，或在討論串直接貼檔），說明要換哪一個，例如「把這首換成消消樂背景音樂」。機器人會把檔案存到 `.inbox/`（不進 git），Claude 再用 `tools/import-asset.mjs` 裁邊、縮圖、轉檔、調音量後放進 `assets/`：
+
+```bash
+node tools/import-asset.mjs .inbox/123/new.png assets/candy/candy/candy_blue.png   # 縮成跟舊圖一樣大
+node tools/import-asset.mjs .inbox/123/song.wav assets/candy/sfx/bgm.mp3           # 轉 mp3、音量一致化
 ```
 
 `.claude/settings.json` 是 Discord 機器人（Claude）的指令白名單：一般的 git 拉取／提交／推送 main、跑 `tools/` 裡的腳本會自動放行；強制推送、刪分支等一律禁止；其他指令會在 Discord 討論串跳出按鈕讓提需求的人確認。

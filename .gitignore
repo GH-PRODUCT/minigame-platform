@@ -4,3 +4,4 @@ Thumbs.db
 tools/levels-out/
 node_modules/
 .shots/
+.inbox/

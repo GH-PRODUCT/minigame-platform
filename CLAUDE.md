@@ -30,7 +30,7 @@ js/vendor/                 three.js（MIT）；three.min.js 給網址開啟、th
 js/pet/                    電子寵物兔吉（tuji-pet.js 使用者自己修過輪廓，改動要最小、只新增不改舊的）
 assets/candy/              甜心消消樂美術（candy/ board/ fx/ ui/ map/ bg/ brand/ text/ sfx/）
 assets/arcade/             其他小遊戲封面、首頁橫幅
-tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js；check-page.mjs 網頁自測
+tools/                     關卡產生與難度校正（Node.js）：gen-levels.js、build-levels.js、ease-levels.js；check-page.mjs 網頁自測；import-asset.mjs 素材匯入
 data/accounts.csv          DEMO 帳號（A 帳號、B 密碼、C 初始點數、D 身分），密碼全是假的
 .claude/settings.json      機器人自動放行／禁止的指令清單（白名單）；要放寬或收緊權限改這裡
 docs/ROADMAP.md            後續規劃（寵物養成、探險、對戰、營運活動、接伺服器）；收到「照規劃做」的需求時先讀它
@@ -61,7 +61,18 @@ node tools/check-page.mjs "#/play/candy" --wait=3000  # 遊戲載入久一點就
 - **素材**：不能拿別的網站或遊戲的圖片、3D 模型、程式碼、角色（就算只是內部 DEMO 也不行）。可以參考版面和玩法，自己做。美術需求整理成清單給使用者，由使用者用 ChatGPT 等工具產圖。
 - **檔名**：新檔案一律用英文／數字命名（中文檔名在下載時會出問題）。
 - **改檔案用編輯工具**：機器人那台是 Windows，檔案換行是 CRLF。改內容請用 Edit／Write 工具，不要用 `head -c`、`tail -c`、`truncate` 這類「按位元組切」的指令，會切出半個換行，讓整個檔案在 git 裡變成全部改過。commit 前看一下 `git diff --stat`，行數異常就先停下來查。
-- **換美術圖**：用同檔名覆蓋 `assets/candy/` 裡的檔案即可；圖片讀不到時遊戲會自動改用程式畫的版本。新圖要先去背、裁掉多餘透明邊、縮到跟舊圖差不多的尺寸再放。
+- **素材匯入（使用者在 Discord 附檔案）**：機器人會把附件存到 `.inbox/討論串編號/`，並在需求最後列出路徑。`.inbox/` 不進 git，**不要直接 commit 裡面的檔案**，一律用匯入工具處理後放進 `assets/`：
+  ```bash
+  node tools/import-asset.mjs .inbox/123/new.png assets/candy/candy/candy_blue.png     # 換圖：自動裁透明邊、縮成跟舊圖一樣大
+  node tools/import-asset.mjs .inbox/123/bg.jpg assets/candy/bg/game_bg_ch1.jpg --cover # 背景圖：填滿、多的裁掉
+  node tools/import-asset.mjs .inbox/123/song.wav assets/candy/sfx/bgm.mp3             # 背景音樂：轉 mp3、音量一致化
+  node tools/import-asset.mjs .inbox/123/pop.wav assets/candy/sfx/pop.mp3 --sfx        # 短音效：去開頭靜音、音量一致化
+  ```
+  - 先用 Read 工具看一下圖片（音檔看不到，就照使用者描述），確認是要換哪一個；不確定就問，不要猜。
+  - 角色、道具圖要透明背景。工具會提醒「來源圖沒有透明背景」，這時在回覆裡請使用者提供去背版本，不要自己硬去背。
+  - 新增音效檔後，要在 `js/games/match3/sfx.js` 的 `FILES` 填上檔名才會播放（背景音樂 `bgm.mp3` 直接覆蓋即可）。
+  - 換完照「測試」跑一次相關頁面；回覆裡寫清楚哪個檔案換成了什麼。
+- **換美術圖**：用同檔名覆蓋 `assets/candy/` 裡的檔案即可（用上面的匯入工具）；圖片讀不到時遊戲會自動改用程式畫的版本。新圖要先去背、裁掉多餘透明邊、縮到跟舊圖差不多的尺寸再放。
 - **甜心消消樂點數**：首次過關 +20、每多一顆星 +10；道具和續關價格在 `match3.js` 最上面的 `BOOST`、`CONTINUE_PRICE`。
 - **風格**：按鈕和卡片用「實心陰影＋按下往下沉」的立體風格；顏色用 CSS 變數，四種主題（暖陽黃、櫻花粉、薄荷綠、夜空藍）都要能看。
 - **沒有伺服器**：點數、進度、討論區都只存在各自的瀏覽器裡，不要寫需要後端的功能；真的需要時先跟使用者討論。
