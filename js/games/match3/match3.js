@@ -435,6 +435,7 @@
       /* 精靈（每顆糖果的顯示位置） */
       const sprites = new Map();      // id → {x,y,v,scale,cd}
       let dying = [], particles = [], beams = [], popups = [], flashes = [];
+      let hintSaidAt = -Infinity, hintLine = 0;
       let selected = -1, hint = null, lastAction = performance.now(), busy = false, swapFake = null;
       const colStart = new Array(eng.C).fill(0);
       for (let c = 0; c < eng.C; c++) { for (let r = 0; r < eng.R; r++) if (eng.play[r * eng.C + c]) { colStart[c] = r; break; } }
@@ -502,7 +503,19 @@
         popups = popups.filter(p => (p.t += dt / .9) < 1);
         flashes = flashes.filter(f => (f.t += dt / .5) < 1);
         // 提示
-        if (!busy && !eng.over && !hint && now - lastAction > 6000) { const mv = eng.allMoves(); if (mv.length) hint = mv[Math.floor(Math.random() * mv.length)]; }
+        if (!busy && !eng.over && !hint && now - lastAction > 6000) {
+          const mv = eng.allMoves();
+          if (mv.length) {
+            hint = mv[Math.floor(Math.random() * mv.length)];
+            // 兔吉說話提示（20 秒內只說一次，免得一直講）
+            if (now - hintSaidAt > 20000) {
+              hintSaidAt = now;
+              const dir = hint[1] - hint[0] === 1 ? '左右' : '上下';
+              const lines = [`看那兩顆在抖的糖果，${dir}換一下就能消喔！`, `兔吉偷偷告訴你：抖抖的糖果${dir}換一換～`, `卡住了嗎？試試把抖動的糖果${dir}交換！`];
+              petSay('happy', lines[hintLine++ % lines.length], 3000);
+            }
+          }
+        }
         draw(now / 1000);
         raf = requestAnimationFrame(frame);
       }
