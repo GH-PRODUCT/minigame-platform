@@ -311,6 +311,7 @@ canvas{max-width:100%;border-radius:14px;border:1.5px solid var(--line)}
 .m3-node.current{animation:m3pulse 1.2s infinite;border-color:#ffe600}
 .m3-node.locked{background:#d9d2cc;color:#8c8078;box-shadow:none;cursor:not-allowed}
 @keyframes m3pulse{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,230,0,.45)}}
+@keyframes m3beat{50%{transform:scale(1.18)}}  /* 剩步數警告：只放大縮小，不加黃框 */
 .m3-overlay{position:absolute;inset:0;background:rgba(40,20,30,.45);display:flex;align-items:center;justify-content:center;z-index:5;border-radius:16px;backdrop-filter:blur(2px)}
 .m3-panel{background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:24px 26px;width:min(380px,92%);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:m3pop .25s}
 @keyframes m3pop{from{transform:scale(.85);opacity:0}}
@@ -336,7 +337,7 @@ canvas{max-width:100%;border-radius:14px;border:1.5px solid var(--line)}
 .m3-box b{font-size:22px;font-weight:900;line-height:1.15}
 .m3-moves{text-align:center}
 .m3-moves b{font-size:30px;color:var(--primary)}
-.m3-moves.low b{color:var(--bad);animation:m3pulse 1s infinite}
+.m3-moves.low b{color:var(--bad);display:inline-block;animation:m3beat 1s infinite}
 .m3-bar{position:relative;height:10px;border-radius:5px;background:rgba(0,0,0,.08);margin-top:4px}
 .m3-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#ffb21e,#f38200);width:0;transition:width .3s}
 .m3-bar i{position:absolute;top:-7px;transform:translateX(-50%);font-style:normal;font-size:16px;color:#ccc;text-shadow:0 0 2px #fff}
@@ -594,7 +595,7 @@ body.arcade-on .header,body.arcade-on .footer,body.arcade-on .side-tab{display:n
 .m3-pill b{color:#ffd23f;font-size:19px;margin:0 2px}
 .m3-pill.m3-moves{text-align:left}
 .m3-pill.m3-moves.low{background:#c8224a}
-.m3-pill.m3-moves.low b{color:#fff;animation:m3pulse 1s infinite}
+.m3-pill.m3-moves.low b{color:#fff;animation:m3beat 1s infinite}
 .m3-strip .m3-bar{flex:1 1 200px;max-width:300px;margin-top:0}
 .m3-head .m3-goals{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);border-radius:14px;padding:4px 14px;border:0;border-image:none;box-shadow:0 3px 0 rgba(0,0,0,.14);min-height:38px}
 .m3-head .m3-goals small{font-size:12px;color:#8a5a6a;font-weight:800}
