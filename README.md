@@ -127,6 +127,11 @@ tools/build-levels.js       把產生的關卡合併成 levels.js
 51～100 關 75～85%（每 10 關的難關會再低一點）。
 重跑：`node tools/ease-levels.js 1 100`（結果寫在 tools/levels-out/eased-*.json），只量過關率：`node tools/ease-levels.js 1 100 --measure`。
 
+前 20 關再用 `tools/star-levels.js` 調成「基本操作就能三星」：模擬一個每步有 60% 機率亂挑一步的新手，
+步數加到他約 95% 能過關（最多加到原本 1.6 倍、不超過 60 步），二、三星門檻降到他約 90% 能拿三星（第 11 關受盤面限制約 87%）。
+重跑：`node tools/star-levels.js 1 20`（直接改 levels.js，只加步數、只降門檻），只量：`node tools/star-levels.js 1 20 --measure`，
+想更寬鬆可加 `--rate=0.95`。
+
 ### 道具與續關（用平台點數）
 
 | 道具 | 點數 | 說明 |
