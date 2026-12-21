@@ -1,7 +1,7 @@
 # 小遊戲平台 DEMO：給 Claude 的工作規則
 
 這是公司內部的小遊戲平台 DEMO（純前端，沒有伺服器），放在 GitHub Pages 上給同事看。
-需求大多從 Discord 頻道來，由 Claude 統一修改並推到 GitHub。回覆一律用**繁體中文**，口吻簡潔、說人話。
+需求大多從 Discord 頻道來，由 Claude 統一修改並推到 GitHub。回覆一律用**繁體中文**（包含做到一半的進度說明），口吻簡潔、說人話。
 
 **你在 Discord 機器人裡執行時**：你的文字回覆會由機器人自動貼到該需求的 Discord 討論串，不需要也沒有「發 Discord 訊息」的工具。下面說「在 Discord 問／回覆」，就是直接寫在你的回覆裡；需要對方回答時，問完就結束這一輪，對方會在同一個討論串回你。
 
@@ -15,6 +15,11 @@
 6. 最後的回覆（會直接顯示在 Discord）：改了什麼（2～4 點）、網頁網址 https://gh-product.github.io/minigame-platform/ ，並提醒「GitHub Pages 約 1～2 分鐘後更新，看不到就重新整理」。
 
 **不要做的事**：`git push --force`、改寫歷史、刪除分支或標記、改 `data/accounts.csv` 以外的帳號設定（要改帳號也要先問）。推送被拒時先 `git pull --rebase` 再推；遇到衝突就停下來在回覆裡說明，不要硬蓋。
+
+**少用 Bash、多用內建工具**（機器人有指令白名單，白名單外的指令都要人按核准）：
+- 看檔案用 **Read**，搜尋內容用 **Grep**，找檔案用 **Glob**；不要用 `cat`、`sed -n`、`grep`、`find`、`head` 指令來讀或搜。
+- 改檔案用 **Edit／Write**。
+- Bash 只用來跑 git、`node tools/…`、`node .shots/…`；一條指令做一件事，不要用 `;`、`&&` 串一堆，也不要碰 `/dev/null` 或專案以外的路徑。
 
 ## 專案結構
 
