@@ -285,7 +285,7 @@ npx playwright install chromium            # 第一次才要
 node tools/check-page.mjs "#/games" "#/shop" # 電腦＋手機寬度各截一張到 .shots/，並列出主控台錯誤
 ```
 
-在 Discord 換素材：提需求時附上圖片或音檔（`/prompt` 的 file 欄位，或在討論串直接貼檔），說明要換哪一個，例如「把這首換成消消樂背景音樂」。機器人會把檔案存到 `.inbox/`（不進 git），Claude 再用 `tools/import-asset.mjs` 裁邊、縮圖、轉檔、調音量後放進 `assets/`：
+在 Discord 換素材：提需求時附上圖片或音檔（`/prompt` 的 file 欄位，或在討論串直接貼檔），說明要換哪一個，例如「把這首換成消消樂背景音樂」。機器人會把檔案存到 `.inbox/`（不進 git，超過 30 天自動刪除），Claude 再用 `tools/import-asset.mjs` 裁邊、縮圖、轉檔、調音量後放進 `assets/`：
 
 ```bash
 node tools/import-asset.mjs .inbox/123/new.png assets/candy/candy/candy_blue.png   # 縮成跟舊圖一樣大
