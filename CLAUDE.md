@@ -89,12 +89,12 @@ node tools/check-page.mjs play/candy --wait=3000     # 遊戲載入久一點就�
 - **素材**：不能拿別的網站或遊戲的圖片、3D 模型、程式碼、角色（就算只是內部 DEMO 也不行）。可以參考版面和玩法，自己做。美術需求整理成清單給使用者，由使用者用 ChatGPT 等工具產圖。
 - **檔名**：新檔案一律用英文／數字命名（中文檔名在下載時會出問題）。
 - **改檔案用編輯工具**：機器人那台是 Windows，檔案換行是 CRLF。改內容請用 Edit／Write 工具，不要用 `head -c`、`tail -c`、`truncate` 這類「按位元組切」的指令，會切出半個換行，讓整個檔案在 git 裡變成全部改過。commit 前看一下 `git diff --stat`，行數異常就先停下來查。
-- **素材匯入（使用者在 Discord 附檔案）**：機器人會把附件存到 `.inbox/討論串編號/`，並在需求最後列出路徑。`.inbox/` 不進 git，而且**超過 30 天會被機器人自動刪掉**，所以**不要直接 commit 或引用裡面的檔案**，一律用匯入工具處理後放進 `assets/`：
+- **素材匯入（使用者在 Discord 附檔案）**：機器人會把附件存到**附件資料夾**的 `討論串編號/` 底下，並在需求最後列出**完整路徑**（小遊戲平台的附件資料夾在 OneDrive 的 `minigame-platform/discord-inbox/`；沒設定的專案則是 `.inbox/`）。附件資料夾不在 git 裡，而且**超過 30 天會被機器人自動刪掉**，所以**不要直接 commit 或引用裡面的檔案**，一律用匯入工具處理後放進 `assets/`（路徑有空格，前後要加引號）：
   ```bash
-  node tools/import-asset.mjs .inbox/123/new.png assets/candy/candy/candy_blue.png     # 換圖：自動裁透明邊、縮成跟舊圖一樣大
-  node tools/import-asset.mjs .inbox/123/bg.jpg assets/candy/bg/game_bg_ch1.jpg --cover # 背景圖：填滿、多的裁掉
-  node tools/import-asset.mjs .inbox/123/song.wav assets/candy/sfx/bgm.mp3             # 背景音樂：轉 mp3、音量一致化
-  node tools/import-asset.mjs .inbox/123/pop.wav assets/candy/sfx/pop.mp3 --sfx        # 短音效：去開頭靜音、音量一致化
+  node tools/import-asset.mjs "附件路徑/new.png" assets/candy/candy/candy_blue.png      # 換圖：自動裁透明邊、縮成跟舊圖一樣大
+  node tools/import-asset.mjs "附件路徑/bg.jpg" assets/candy/bg/game_bg_ch1.jpg --cover  # 背景圖：填滿、多的裁掉
+  node tools/import-asset.mjs "附件路徑/song.wav" assets/candy/sfx/bgm.mp3              # 背景音樂：轉 mp3、音量一致化
+  node tools/import-asset.mjs "附件路徑/pop.wav" assets/candy/sfx/pop.mp3 --sfx         # 短音效：去開頭靜音、音量一致化
   ```
   - 先用 Read 工具看一下圖片（音檔看不到，就照使用者描述），確認是要換哪一個；不確定就問，不要猜。
   - 要看尺寸、是否透明、音檔長度和音量，用 `node tools/asset-info.mjs 檔案 [更多檔案]`，比 ffprobe 之類的指令好讀。
