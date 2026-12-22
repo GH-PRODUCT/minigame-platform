@@ -5,3 +5,4 @@ tools/levels-out/
 node_modules/
 .shots/
 .inbox/
+.claude/settings.local.json
