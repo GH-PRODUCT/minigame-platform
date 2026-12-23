@@ -177,5 +177,20 @@ const Serials = [
         { art: '🛏️', scene: '隔天早上，枕頭出現在小晴的椅子上，附了一張便利貼', lines: [['便利貼', '送妳。要好好睡覺。'], ['小晴', '學姊……']] }
       ] }
     ]
+  },
+  {
+    id: 'office-ghost', type: 'comic', title: '職場鬼故事', author: '夜貓編輯部', genre: '職場寫實・四格',
+    status: '連載中', icon: '💼', bg: 'linear-gradient(160deg,#dfe6ee,#9fb0c4 60%,#5b6b80)',
+    cover: 'assets/serial/office-ghost/cover.jpg',
+    free: 2, price: 10, hot: 3,
+    desc: '不是鬼，是比鬼還可怕的老闆。基層業務員阿 K 的職場血淚四格。',
+    chapters: [
+      { title: '年終變借據', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep1_1.jpg', scene: '阿 K 業績達標，以為終於能領到應得的獎金' },
+        { img: 'assets/serial/office-ghost/ep1_2.jpg', scene: '老闆說公司困難，本月只發底薪，獎金先不發' },
+        { img: 'assets/serial/office-ghost/ep1_3.jpg', scene: '老闆要阿 K 先簽借據，才能把獎金「借」回去' },
+        { img: 'assets/serial/office-ghost/ep1_4.jpg', scene: '阿 K 丟掉借據，抱著紙箱離職' }
+      ] }
+    ]
   }
 ];
