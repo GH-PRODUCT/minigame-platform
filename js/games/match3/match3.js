@@ -261,7 +261,7 @@
           const n = ch * 20 + k + 1, row = Math.floor(k / 4), col = row % 2 ? 3 - k % 4 : k % 4;
           const st = P.stars[n] || 0, open = n <= maxOpen, cur = n === Math.min(P.max, 100) && !isAdmin();
           html += `<button class="m3-node ${open ? '' : 'locked'} ${cur ? 'current' : ''} ${st ? 'done' : ''}" aria-label="第 ${n} 關，${open ? st + ' 顆星' : '未解鎖'}" style="grid-row:${row + 1};grid-column:${col + 1};--bend:${[0,-1,1,0][col]*(row%2?-1:1)}" data-n="${n}" ${open ? '' : 'disabled'}>
-            <b>${open ? n : ''}</b>${n%5===0 ? '<span class="sugar-marker">'+n+'</span>' : ''}${open ? `<i>${starsHTML(st, 'mini')}</i>` : ''}</button>`;
+            <b>${open ? n : ''}</b>${n%5===0 ? '<span class="sugar-marker">'+n+'</span>' : ''}${hardTag(Match3Levels[n - 1])}${open ? `<i>${starsHTML(st, 'mini')}</i>` : ''}</button>`;
         }
         html += `</div></div>`;
       }
@@ -304,6 +304,8 @@
     }
 
     /* ---------- 關卡說明 ---------- */
+    // 難關標籤（levels.js 的 hard：1 困難、2 超難）
+    function hardTag(L) { return L && L.hard ? `<span class="m3-hard h${L.hard}">${L.hard === 2 ? '超難' : '困難'}</span>` : ''; }
     function overlay(html, title, ribbon = 'win') {
       const o = document.createElement('div'); o.className = 'm3-overlay';
       o.innerHTML = `<div class="m3-panel"><h3 class="m3-ribbon ${ribbon}">${title}</h3>${html}</div>`;
@@ -313,6 +315,7 @@
       const L = Match3Levels[n - 1];
       const P = loadProgress(); const st = P.stars[n] || 0;
       const o = overlay(`<div class="m3-stars big">${starsHTML(st)}</div>
+        ${L.hard ? `<p class="m3-hardnote">${hardTag(L)}${L.hard === 2 ? '超難關卡，準備好道具再挑戰！' : '這關比較難，慢慢來！'}</p>` : ''}
         <p class="m3-goal">${goalText(L)}</p>
         <div class="m3-meta"><span>步數 <b>${L.moves}</b></span><span>★ ${L.stars[0].toLocaleString()}</span><span>★★ ${L.stars[1].toLocaleString()}</span><span>★★★ ${L.stars[2].toLocaleString()}</span></div>
         ${L.goal.type !== 'score' ? '<p class="m3-small">完成目標就過關（一星），分數越高星星越多</p>' : ''}

@@ -895,6 +895,13 @@ body:not(.arcade-on) .av-in{color:var(--action)}
 @keyframes sugar-bounce{50%{transform:translateY(-6px) scale(1.07)}}
 .sugar-marker{position:absolute;right:-5px;top:-3px;background:#ffdf63;border:2px solid white;border-radius:18px;color:#5f2811;font-size:12px;line-height:20px;min-width:24px;padding-inline:3px;box-shadow:0 2px #bb6f30}
 .m3-node:not(.locked) .sugar-marker{display:none}
+/* 難關標籤（困難／超難） */
+.m3-hard{display:inline-block;border:2px solid #fff;border-radius:999px;color:#fff;font-size:11px;font-weight:900;line-height:16px;padding:0 6px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.m3-hard.h1{background:#9b5de5}
+.m3-hard.h2{background:#e63946}
+.m3-node .m3-hard{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:2}
+.m3-hardnote{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-weight:800;font-size:14px;color:#7a4a5a}
+.m3-hardnote .m3-hard{font-size:13px;line-height:20px;padding:0 9px}
 .m3-node[data-n$="0"]:not(.locked),.m3-node[data-n$="5"]:not(.locked){outline:2px solid #ffbe36;outline-offset:1px}
 .m3-wide .m3-dot{filter:drop-shadow(0 1px 1px #ac5f46)}
 @media(min-width:1000px){

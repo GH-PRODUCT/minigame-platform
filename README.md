@@ -133,6 +133,12 @@ tools/build-levels.js       把產生的關卡合併成 levels.js
 重跑：`node tools/star-levels.js 1 20`（直接改 levels.js，只加步數、只降門檻），只量：`node tools/star-levels.js 1 20 --measure`，
 想更寬鬆可加 `--rate=0.95`。
 
+**2026-12-23 起改用 `tools/rebalance-levels.js` 重排（再跑一次上面的 star-levels 1 20）**：參考業界常見的平衡規律（只參考整體規律，關卡內容是自己的）：
+- 步數多半 15～30（中位數 20、15 步最常見）；放不進去就縮小目標量（果凍格數、訂單數量、食材數，最後才降糖霜／鎖鏈），不靠加步數。
+- 難度波浪：每章開頭 1～4 關難、8～14 關放鬆、章末 18～20 關再拉高；第 55 關以後的難關在地圖和關卡說明標「困難」（`hard: 1`）或「超難」（`hard: 2`，章首和章末那關）。
+- 星級門檻：一星 : 二星 : 三星 ≈ 1 : 1.75 : 2.5（前 20 關為了新手三星會再降低）。
+- 重跑：`node tools/rebalance-levels.js 1 100`（直接改 levels.js），只量過關率：`node tools/rebalance-levels.js 1 100 --measure`。
+
 ### 道具與續關（用平台點數）
 
 | 道具 | 點數 | 說明 |
