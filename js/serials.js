@@ -187,6 +187,9 @@ const Serials = [
     chapters: [
       { title: '借據', date: '2026-12-23', panels: [
         { img: 'assets/serial/office-ghost/ep1.jpg', scene: '老闆說業績獎金先不發，急著用錢就簽借據；小貓請老闆在「借款人」欄簽名' }
+      ] },
+      { title: '責任制', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep2.jpg', scene: '老闆說責任制做完就能下班；小貓做完了，老闆叫他先做明天的，小貓就先下明天的班' }
       ] }
     ]
   }
