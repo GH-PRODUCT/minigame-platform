@@ -190,6 +190,30 @@ const Serials = [
       ] },
       { title: '責任制', date: '2026-12-23', panels: [
         { img: 'assets/serial/office-ghost/ep2.jpg', scene: '老闆說責任制做完就能下班；小貓做完了，老闆叫他先做明天的，小貓就先下明天的班' }
+      ] },
+      { title: '公司像個家', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep3.jpg', scene: '老闆說公司就像個家、他就是爸爸；小貓順勢跟爸爸要這個月的零用錢' }
+      ] },
+      { title: '薪資保密', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep4.jpg', scene: '老闆說薪水要保密，怕大家知道會眼紅；小貓說這種薪水他也不好意思講' }
+      ] },
+      { title: '共體時艱', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep5.jpg', scene: '老闆說今年虧錢、年終取消，大家要共體時艱；小貓問去年賺三千萬時怎麼都自己扛' }
+      ] },
+      { title: '別太計較', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep6.jpg', scene: '小貓多做了兩小時，老闆叫年輕人別太計較；小貓說那薪水湊個整數五萬就好' }
+      ] },
+      { title: '彈性上下班', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep7.jpg', scene: '老闆說上下班很彈性，小貓遲到一分鐘就被抓；六點想走，老闆說要看你多有彈性' }
+      ] },
+      { title: '主人翁精神', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep8.jpg', scene: '老闆要小貓有主人翁精神、把公司當自己的；小貓請老闆先起來，換他坐一下' }
+      ] },
+      { title: '下班訊息', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep9.jpg', scene: '老闆半夜傳「在嗎？」還怪小貓只讀不回；小貓說肯讀就已經算加班了' }
+      ] },
+      { title: '夢想', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep10.jpg', scene: '面試時老闆問夢想，小貓說不用上班；老闆問那來面試幹嘛，小貓說夢想還沒實現啊' }
       ] }
     ]
   }
