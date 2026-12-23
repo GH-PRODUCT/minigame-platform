@@ -1057,3 +1057,76 @@ body.arcade-on:not(.mini-on):has(.site-pet) .toast{bottom:92px}
 /* Keep the steering hint centered independently of the button animation. */
 .mini-shade .dr-tip{left:0;right:0;margin-inline:auto;width:max-content;max-width:96%;transform:none;font-size:clamp(14px,4.5vw,18px);padding:9px 14px;white-space:normal;text-align:center}
 body.mini-on .toast{height:fit-content;bottom:auto;top:calc(12px + env(safe-area-inset-top));font-size:13px;padding:5px 12px;max-width:80vw;text-align:center}
+
+/* ================= 連載（小說／漫畫） ================= */
+.serial-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.serial-card{display:flex;gap:16px;padding:14px;background:var(--surface);border-radius:18px;box-shadow:0 5px 0 var(--depth);transition:transform .16s}
+.serial-card:hover{transform:translateY(-3px)}
+.serial-card .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.serial-card h4{margin:2px 0 0;font-size:18px}
+.serial-card .by{color:var(--muted);font-size:13px}
+.serial-card p{margin:2px 0 0;color:var(--text);font-size:14px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.serial-card .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--primary);margin-top:6px}
+.serial-card .meta span:first-child{color:var(--muted);font-weight:500}
+.sr-tags{display:flex;gap:6px;flex-wrap:wrap}
+/* 封面：有圖用圖，沒圖用漸層＋圖示＋書名 */
+.sr-cover{position:relative;flex:none;width:120px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;color:#fff;text-align:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.sr-cover .ic{font-size:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.sr-cover b{font-size:15px;line-height:1.3;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+.sr-type{position:absolute;top:6px;left:6px;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+/* 作品頁 */
+.sr-head{display:flex;gap:24px;margin-top:12px;align-items:flex-start}
+.sr-head .sr-cover{width:180px}
+.sr-head .sr-cover .ic{font-size:60px}
+.sr-head .sr-cover b{font-size:20px}
+.sr-head .info{flex:1;min-width:0}
+.sr-head h1{margin:8px 0 2px;font-size:26px;color:var(--primary)}
+.sr-head .by{color:var(--muted);font-size:14px}
+.sr-head p{margin:12px 0}
+.sr-head .rule{font-size:14px;color:var(--muted)}
+.sr-sub{margin:28px 0 12px;color:var(--primary)}
+.sr-ch{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sr-ch:last-child{border-bottom:0}
+.sr-ch:hover{background:var(--bg2)}
+.sr-ch .no{font-weight:800;color:var(--primary);white-space:nowrap}
+.sr-ch .t{flex:1;min-width:0;font-weight:600}
+.sr-ch .t small{margin-left:8px;color:var(--muted);font-weight:500;font-size:12px}
+.sr-ch.seen .no{color:var(--muted)}
+.sr-ch .d{color:var(--muted);font-size:13px;white-space:nowrap}
+/* 閱讀頁 */
+.sr-reader{max-width:760px;margin-inline:auto}
+.sr-title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:12px 0 18px;flex-wrap:wrap}
+.sr-title small{color:var(--muted);font-weight:700}
+.sr-title h1{margin:0;font-size:24px;color:var(--primary);line-height:1.3}
+.sr-fs{display:flex;gap:8px}
+.sr-novel{background:var(--surface);border-radius:18px;box-shadow:0 5px 0 var(--depth);padding:28px 32px;font-size:var(--fs,18px);line-height:1.95;letter-spacing:.02em}
+.sr-novel p{margin:0 0 1.1em}
+.sr-novel p:last-child{margin-bottom:0}
+.sr-comic{display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+.sr-comic img{width:100%;display:block;border-radius:8px}
+.sr-panel{position:relative;aspect-ratio:4/3;border-radius:10px;background:var(--surface2);border:3px solid var(--text);display:flex;flex-direction:column;justify-content:space-between;padding:12px;overflow:hidden}
+.sr-panel .scene{font-size:12px;color:var(--muted);max-width:80%}
+.sr-panel .art{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(64px,18vw,96px);opacity:.9;pointer-events:none}
+.sr-panel .lines{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.sr-panel .bubble{background:#fff;color:#222;border:2px solid #222;border-radius:16px;padding:5px 12px;font-size:15px;font-weight:600;max-width:90%}
+.sr-panel .bubble:nth-child(even){align-self:flex-end}
+.sr-panel .bubble b{display:block;font-size:11px;color:#888;font-weight:700}
+.sr-note{text-align:center;color:var(--muted);font-size:13px;margin:0}
+.sr-lock{text-align:center;padding:36px 22px}
+.sr-lock .ic{font-size:52px}
+.sr-lock .mine{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--muted)}
+.sr-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
+.sr-end{color:var(--muted);font-size:14px;font-weight:700}
+@media(max-width:600px){
+  .serial-card{gap:12px;padding:12px}
+  .serial-card .sr-cover{width:96px}
+  .sr-head{flex-direction:column;align-items:center;text-align:center;gap:14px}
+  .sr-head .sr-tags{justify-content:center}
+  .sr-head .sr-cover{width:150px}
+  .sr-ch{flex-wrap:wrap;gap:4px 10px;padding:12px 14px}
+  .sr-ch .t{flex-basis:100%;order:3}
+  .sr-ch .d{margin-left:auto}
+  .sr-novel{padding:20px 18px}
+  .sr-title h1{font-size:21px}
+  .sr-nav .btn{padding-inline:14px}
+}

@@ -1,6 +1,6 @@
 // 路由與畫面（hash 路由）
 // #/ 首頁、#/games 遊戲大廳、#/play/memory 遊戲、#/news 最新消息、#/forum 討論區、#/forum/new 發文、#/forum/3 文章
-// #/shop 點數商城、#/member 會員中心、#/admin 帳號管理
+// #/shop 點數商城、#/member 會員中心、#/admin 帳號管理、#/serial 連載（#/serial/作品id/第幾話）
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const view = () => $('#view');
@@ -141,6 +141,8 @@ const pages = {
         <div class="list">${News.slice(0, 5).map(newsRow).join('')}</div></section>
       <section class="section">${sectionHead('Hot Topics', '熱門討論', '#/forum', '前往討論區')}
         <div class="list">${hot.map(postRow).join('')}</div></section>
+      <section class="section">${sectionHead('Novels & Comics', '熱門連載', '#/serial', '查看所有連載')}
+        <div class="serial-grid">${[...Serials].sort((a, b) => (a.hot || 99) - (b.hot || 99)).slice(0, 3).map(serialCard).join('')}</div></section>
       <section class="section">${sectionHead('Point Mall', '點數商城', '#/shop', '查看所有商品')}
         <div class="grid">${pickShowcase().map(shopCard).join('')}</div></section>`;
     bindShop();
@@ -506,8 +508,127 @@ const pages = {
     $('#rstf').onclick = () => { if (confirm('確定清除所有新文章，回到預設範例文章？')) { Forum.reset(); toast('討論區已重置'); route(); } };
   },
 
+  /* ---------- 連載（小說／漫畫） ---------- */
+  // #/serial 列表、#/serial/作品id 目錄、#/serial/作品id/第幾話 閱讀
+  serial() {
+    const [, , id, n] = location.hash.split('/');
+    if (id) {
+      const w = serialById(id);
+      if (!w) return pages.notfound();
+      return n ? pages.serialRead(w, +n) : pages.serialWork(w);
+    }
+    const tabs = { all: '全部', ...SerialTypes };
+    view().innerHTML = `<section class="section">${sectionHead('Novels & Comics', '連載')}
+      <div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('')}</div>
+      <div class="serial-grid" id="sl"></div></section>`;
+    const show = k => {
+      serialTab = k;
+      const list = Serials.filter(w => k === 'all' || w.type === k);
+      $('#sl').innerHTML = list.length ? list.map(serialCard).join('') : '<div class="empty">這個分類還沒有作品</div>';
+      $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    };
+    $$('.tabs button').forEach(b => b.onclick = () => show(b.dataset.k));
+    show(serialTab);
+  },
+
+  serialWork(w) {
+    const r = Store.readOf(w.id), isAdmin = Store.current()?.role === 'admin';
+    const next = r ? Math.min(r.last, w.chapters.length) : 1;
+    view().innerHTML = `<section class="section"><a class="back" href="#/serial">‹ 返回連載</a>
+      <div class="panel sr-head">${serialCover(w)}
+        <div class="info">${serialTags(w)}
+          <h1>${esc(w.title)}</h1>
+          <div class="by">作者：${esc(w.author)}・共 ${w.chapters.length} 話</div>
+          <p>${esc(w.desc)}</p>
+          <p class="rule">前 ${w.free} 話免費，之後每話 ${w.price} 點解鎖${isAdmin ? '（管理員全部免費）' : ''}</p>
+          <a class="btn gold" href="#/serial/${w.id}/${next}">${r ? `繼續閱讀：第 ${next} 話` : '從第 1 話開始'}</a></div></div>
+      <h3 class="sr-sub">目錄</h3>
+      <div class="list">${w.chapters.map((c, i) => {
+        const k = i + 1, seen = r?.seen.includes(k);
+        const st = k <= w.free ? '<span class="tag event">免費</span>'
+          : chapterOpen(w, k) ? '<span class="tag">已解鎖</span>' : `<span class="tag pin">🔒 ${w.price} 點</span>`;
+        return `<a class="sr-ch ${seen ? 'seen' : ''}" href="#/serial/${w.id}/${k}"><span class="no">第 ${k} 話</span>
+          <span class="t">${esc(c.title)}${seen ? '<small>已讀</small>' : ''}</span><span class="d">${c.date}</span>${st}</a>`;
+      }).join('')}</div></section>`;
+  },
+
+  serialRead(w, n) {
+    const c = w.chapters[n - 1];
+    if (!c) return pages.notfound();
+    const last = w.chapters.length;
+    const nav = `<div class="sr-nav">${n > 1 ? `<a class="btn ghost" href="#/serial/${w.id}/${n - 1}">‹ 上一話</a>` : '<span></span>'}
+      <a class="btn ghost" href="#/serial/${w.id}">目錄</a>
+      ${n < last ? `<a class="btn" href="#/serial/${w.id}/${n + 1}">下一話 ›</a>` : '<span class="sr-end">已是最新一話</span>'}</div>`;
+    const title = `<div class="sr-title"><div><small>${esc(w.title)}</small><h1>第 ${n} 話　${esc(c.title)}</h1></div>
+      ${w.type === 'novel' && chapterOpen(w, n) ? '<div class="sr-fs" aria-label="字體大小"><button class="btn ghost small" data-fs="-2">A－</button><button class="btn ghost small" data-fs="2">A＋</button></div>' : ''}</div>`;
+    const head = `<a class="back" href="#/serial/${w.id}">‹ ${esc(w.title)}・目錄</a>${title}`;
+
+    if (!chapterOpen(w, n)) {
+      const u = Store.current();
+      view().innerHTML = `<section class="section sr-reader">${head}
+        <div class="panel sr-lock"><div class="ic">🔒</div>
+          <p>這一話需要 <b>${w.price} 點</b> 解鎖，解鎖後可以重複閱讀。</p>
+          ${u ? `<p class="mine">目前點數 <i class="coin"></i>${fmt(u.points)}</p>` : ''}
+          <button class="btn gold" id="unlock">${u ? `用 ${w.price} 點解鎖` : '登入後解鎖'}</button></div>${nav}</section>`;
+      $('#unlock').onclick = () => {
+        if (!requireLogin(() => route())) return;
+        if (!confirm(`確定用 ${w.price} 點解鎖《${w.title}》第 ${n} 話？`)) return;
+        const res = Store.unlockChapter(chKey(w, n), w.price, `解鎖《${w.title}》第 ${n} 話`);
+        if (res === 'ok') { toast(`已解鎖第 ${n} 話`); route(); }
+        else toast('點數不足，去玩遊戲或每日簽到賺點數吧！');
+      };
+      return;
+    }
+
+    Store.markRead(w.id, n);
+    let body;
+    if (w.type === 'novel') {
+      body = `<article class="sr-novel" style="--fs:${serialFont()}px">${c.body.split(/\n\s*\n/)
+        .map(p => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('')}</article>`;
+    } else {
+      const draft = c.panels.some(p => !p.img);
+      body = `<div class="sr-comic">${c.panels.map(p => p.img
+        ? `<img src="${p.img}" alt="${esc(p.scene)}" loading="lazy">`
+        : `<div class="sr-panel"><span class="scene">🎬 ${esc(p.scene)}</span><span class="art">${p.art}</span>
+            <div class="lines">${p.lines.map(([who, t]) => `<div class="bubble"><b>${esc(who)}</b>${esc(t)}</div>`).join('')}</div></div>`).join('')}
+        ${draft ? '<p class="sr-note">※ 目前是分鏡佔位圖，正式漫畫圖製作中</p>' : ''}</div>`;
+    }
+    view().innerHTML = `<section class="section sr-reader">${head}${body}${nav}</section>`;
+    $$('[data-fs]').forEach(b => b.onclick = () => {
+      const fs = serialFont(serialFont() + +b.dataset.fs);
+      $('.sr-novel').style.setProperty('--fs', fs + 'px');
+    });
+  },
+
   notfound() { view().innerHTML = `<div class="empty" style="padding:80px 0"><h2>找不到頁面</h2><a class="btn" href="#/">回首頁</a></div>`; }
 };
+
+/* ---------- 連載共用 ---------- */
+let serialTab = 'all';   // 連載列表目前的分頁（回列表時保留）
+const serialById = id => Serials.find(w => w.id === id);
+const chKey = (w, n) => `${w.id}:${n}`;
+// 這一話能不能看：免費話數、管理員、已解鎖
+function chapterOpen(w, n) {
+  return n <= w.free || Store.current()?.role === 'admin' || Store.chapterUnlocked(chKey(w, n));
+}
+// 小說字體大小（存在瀏覽器）；給 size 就設定
+function serialFont(size) {
+  const KEY = 'mgp_serial_fs';
+  if (size != null) { size = Math.max(14, Math.min(26, size)); try { localStorage.setItem(KEY, size); } catch {} return size; }
+  return Math.max(14, Math.min(26, +localStorage.getItem(KEY) || 18));
+}
+function serialCover(w) {
+  return `<div class="sr-cover" style="background:${w.cover ? `url(${w.cover}) center/cover, ` : ''}${w.bg}">
+    ${w.cover ? '' : `<span class="ic">${w.icon}</span><b>${esc(w.title)}</b>`}<span class="sr-type">${SerialTypes[w.type]}</span></div>`;
+}
+const serialTags = w => `<div class="sr-tags"><span class="tag">${esc(w.genre)}</span><span class="tag ${w.status === '已完結' ? 'event' : ''}">${esc(w.status)}</span></div>`;
+function serialCard(w) {
+  const r = Store.readOf(w.id);
+  return `<a class="serial-card" href="#/serial/${w.id}">${serialCover(w)}
+    <div class="body">${serialTags(w)}<h4>${esc(w.title)}</h4><div class="by">${esc(w.author)}</div>
+    <p>${esc(w.desc)}</p>
+    <div class="meta"><span>共 ${w.chapters.length} 話・前 ${w.free} 話免費</span><span>${r ? `讀到第 ${r.last} 話 ›` : '開始閱讀 ›'}</span></div></div></a>`;
+}
 
 /* ---------- 甜心消消樂試玩紀錄（帳號管理頁） ---------- */
 function m3StatsHTML() {
@@ -583,7 +704,7 @@ function route() {
   cleanup?.(); cleanup = null;
   const [, page = '', arg] = location.hash.split('/');
   const fn = { '': pages.home, games: pages.games, news: pages.news, forum: pages.forum, play: pages.play,
-    shop: pages.shop, member: pages.member, admin: pages.admin }[page] || pages.notfound;
+    shop: pages.shop, member: pages.member, admin: pages.admin, serial: pages.serial }[page] || pages.notfound;
   cleanup = fn(arg) || null;
   renderHeader();
   $('#nav').classList.remove('open');

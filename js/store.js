@@ -160,9 +160,36 @@ const Store = (() => {
   }
   function bumpDaily(key) { const u = current(); dailyCount(key); userData(u.account).daily[key] = (userData(u.account).daily[key] || 0) + 1; }
 
+  // ---------- 連載：已解鎖的章節、閱讀進度 ----------
+  // 章節代號 key = '作品id:第幾話'（從 1 開始）
+  function serialData() {
+    const u = current(); if (!u) return null;
+    const d = userData(u.account);
+    d.serial ||= { unlocked: [], read: {} };
+    return d.serial;
+  }
+  const chapterUnlocked = key => !!serialData()?.unlocked.includes(key);
+  // 回傳 'login' | 'poor' | 'ok'
+  function unlockChapter(key, price, reason) {
+    const s = serialData(); if (!s) return 'login';
+    if (s.unlocked.includes(key)) return 'ok';
+    if (!addPoints(-price, reason)) return 'poor';
+    s.unlocked.push(key); save(); return 'ok';
+  }
+  // 閱讀進度 { last: 上次讀的話數, seen: [讀過的話數] }
+  const readOf = workId => serialData()?.read[workId] || null;
+  function markRead(workId, n) {
+    const s = serialData(); if (!s) return;
+    const r = s.read[workId] ||= { last: n, seen: [] };
+    r.last = n;
+    if (!r.seen.includes(n)) r.seen.push(n);
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+  }
+
   return { loadAccounts, importCSV, login, logout, current, addPoints, canCheckin, checkin, countPlay,
     allUsers, exportCSV, exportHistoryCSV, resetAll, owns, myItems, buyItem, toggleEquip, equipOf,
-    dailyCount, bumpDaily, isAccount: a => !!accounts[a], get source() { return source; } };
+    dailyCount, bumpDaily, chapterUnlocked, unlockChapter, readOf, markRead,
+    isAccount: a => !!accounts[a], get source() { return source; } };
 })();
 
 // ---------- 討論區（文章存在 localStorage，同一台電腦的帳號互相看得到） ----------
