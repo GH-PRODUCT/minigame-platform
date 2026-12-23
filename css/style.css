@@ -1130,3 +1130,79 @@ body.mini-on .toast{height:fit-content;bottom:auto;top:calc(12px + env(safe-area
   .sr-title h1{font-size:21px}
   .sr-nav .btn{padding-inline:14px}
 }
+
+/* ================= iPhone／手機瀏覽器適配 =================
+   index.html 開了 viewport-fit=cover，畫面會延伸到瀏海與底部橫條底下，
+   所以左右、上下都要用 env(safe-area-inset-*) 讓出空間（橫放時瀏海在左右）。 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip}
+button,a,.tile,.m3-node,.round-btn,.play-btn{touch-action:manipulation}
+img{-webkit-touch-callout:none}
+@media (max-width:999px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .header .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .nav{max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .nav a{padding:12px 14px;font-size:16px}
+  .icon-btn{width:40px;height:40px}
+  .btn.small{min-height:36px}
+  .site-pet{right:max(8px,env(safe-area-inset-right))!important}
+}
+/* iPhone 點到字小於 16px 的輸入框會自動放大畫面：手機上一律 16px */
+@media (max-width:999px),(pointer:coarse){
+  input,textarea,select,.input,.field input{font-size:16px!important}
+}
+/* 登入視窗：鍵盤跳出時可以捲動，不會被切掉 */
+.modal-bg{overflow-y:auto;overscroll-behavior:contain;align-items:safe center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.modal{max-width:100%}
+/* 遊戲中：不要長按選字／跳選單，也不要整頁回彈 */
+body.arcade-on{overscroll-behavior:none}
+.arcade{overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.arcade input,.arcade textarea{-webkit-user-select:text;user-select:text}
+.arcade canvas,.mem-card,.hole,.pad button{touch-action:manipulation}
+.arcade .m3-canvas,.dr-wrap{touch-action:none}
+/* 全畫面遊戲（甜心消消樂）的角落按鈕避開瀏海 */
+body:not(.mini-on) .arcade-bar{left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right))}
+.m3-corner{right:calc(12px + env(safe-area-inset-right))}
+body:not(.mini-on) .arcade .stage:not(.full){padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+body:not(.mini-on) .arcade .stage.m3-stage{padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}
+/* 小遊戲視窗：整個遮罩讓出瀏海，視窗寬度用剩下的空間算 */
+.mini-shade,.mini-shade.expanded{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media(max-width:999px),(max-height:600px){
+  .mini-shade,.mini-shade.expanded{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .mini-shade .arcade{width:min(calc(100% - 20px),740px)}
+}
+/* 貪吃蛇方向鍵：手機上加大，比較好按 */
+@media (max-width:900px){
+  .pad{grid-template-columns:repeat(3,64px);gap:8px}
+  .pad button{height:54px;font-size:22px;border-radius:14px;box-shadow:0 4px 0 var(--line)}
+  .pad button:active{transform:translateY(4px);box-shadow:none}
+  .mini-shade .pad button{background:#ffffffe0;color:#28203e;border-color:#fff}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .pad{grid-template-columns:repeat(3,52px);gap:6px}
+  .pad button{height:44px}
+}
+/* 甜心消消樂 iPhone 橫放：左欄放分數／步數／道具，右邊放盤面，一個畫面看得完
+   （盤面大小在 match3.js 的 layout() 一起算，改這裡要一起看） */
+@media (orientation:landscape) and (max-height:500px){
+  body:not(.mini-on) .arcade .stage.m3-scene{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom));justify-content:center}
+  .m3-scene .m3-game{display:grid;grid-template-columns:minmax(0,270px) auto;grid-template-rows:auto auto auto;column-gap:18px;row-gap:8px;align-items:center;justify-content:center;align-content:center;padding-right:52px}
+  .m3-scene .m3-head{grid-column:1;grid-row:1;padding-top:52px}
+  .m3-scene .m3-tools{grid-column:1;grid-row:2;justify-content:center;gap:12px}
+  .m3-scene .sugar-hint{grid-column:1;grid-row:3;min-height:0}
+  .m3-scene .m3-boardwrap{grid-column:2;grid-row:1/4}
+  .m3-scene .m3-game .m3-bigscore{font-size:30px;min-height:30px}
+  .m3-scene .m3-strip .m3-bar{flex-basis:100%;max-width:240px}
+  .m3-scene .m3-game .m3-tool{width:48px;height:48px}
+  .m3-scene .m3-game .m3-tools .m3-tool .ic img{width:30px;height:30px}
+  .m3-scene .m3-game .m3-goalline{font-size:12.5px;padding:4px 12px}
+  /* 歌名小卡（作者標示要留著）：橫放時縮小、拿掉封面，免得蓋到內容 */
+  .m3-song-fixed{bottom:calc(6px + env(safe-area-inset-bottom));padding:3px 10px;opacity:.9}
+  .m3-song-fixed .bgm-cover{display:none}
+  .m3-song-fixed .bgm-txt b{font-size:11px}.m3-song-fixed .bgm-txt small{font-size:9.5px}
+  .m3-scene .sugar-hint{padding-bottom:42px}
+  .m3-scene .m3-head{padding-top:44px}
+  .m3-scene .m3-corner{flex-direction:column}
+  .m3-scene .m3-corner .round-btn,.m3-scene .m3-corner .m3-snd.m3-rsnd{width:42px;height:42px}
+}

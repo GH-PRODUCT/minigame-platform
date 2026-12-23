@@ -428,10 +428,12 @@
       function layout() {
         const desktop = matchMedia('(min-width:1000px) and (min-height:580px)').matches;
         const frame = matchMedia('(max-width:600px)').matches ? 32 : 52;
-        const avail = Math.min(root.clientWidth - (desktop ? 460 : 0) - frame, 600);   // 扣掉盤面外框
+        // 手機橫放：分數和道具在左欄、盤面在右邊（版面見 style.css「iPhone 橫放」）
+        const phoneLand = !desktop && matchMedia('(orientation:landscape) and (max-height:500px)').matches;
+        const avail = Math.min(root.clientWidth - (desktop ? 460 : phoneLand ? 300 : 0) - frame, 600);   // 扣掉盤面外框
         // 高度也要塞得下：扣掉頁首、上方列、HUD、盤面框和下方說明
         const head = root.querySelector('.m3-head'), tools = root.querySelector('.m3-tools'), line = root.querySelector('.sugar-hint');
-        const fixed = 74 + head.offsetHeight + tools.offsetHeight + Math.max(32,line.offsetHeight) + frame + 76;
+        const fixed = phoneLand ? 24 + frame : 74 + head.offsetHeight + tools.offsetHeight + Math.max(32,line.offsetHeight) + frame + 76;
         const availH = window.innerHeight - (desktop ? 224 : fixed);
         // The frame's width is fixed by CSS, independent of canvas pixels.
         S = Math.max(22, Math.min(66, Math.floor(avail / eng.C), Math.floor(availH / (eng.R + .4))));

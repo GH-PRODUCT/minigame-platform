@@ -1,9 +1,9 @@
-// 貪吃蛇：方向鍵 / WASD / 手機按鈕操作
+// 貪吃蛇：方向鍵 / WASD / 手機按鈕或滑動操作
 Games.snake = {
   id: 'snake', name: '貪吃蛇', icon: '🐍', tags: ['new'],
   bg: 'linear-gradient(135deg,#0f4c5c,#3ddc97)',
   desc: '經典玩法，吃越多身體越長。',
-  rule: '用方向鍵或 WASD 控制（手機可用下方按鈕）。撞牆或撞到自己就結束，每吃一個得 5 點。',
+  rule: '用方向鍵或 WASD 控制（手機可用下方按鈕，或在畫面上滑動）。撞牆或撞到自己就結束，每吃一個得 5 點。',
   mount(stage, api) {
     const N = 20, S = 20;
     const cv = document.createElement('canvas');
@@ -21,7 +21,19 @@ Games.snake = {
     function turn(name) { const d = dirs[name]; if (d && !(d.x === -dir.x && d.y === -dir.y)) next = d; }
     const onKey = e => { if (keys[e.code]) { e.preventDefault(); turn(keys[e.code]); } };
     window.addEventListener('keydown', onKey);
-    pad.onclick = e => turn(e.target.dataset.d);
+    // 手機：按下就轉向（不用等放開），也可以在畫面上滑動
+    pad.onpointerdown = e => { const d = e.target.closest('[data-d]')?.dataset.d; if (d) { e.preventDefault(); turn(d); } };
+    let sx = null, sy = null;
+    cv.style.touchAction = 'none';
+    cv.onpointerdown = e => { sx = e.clientX; sy = e.clientY; };
+    cv.onpointermove = e => {
+      if (sx == null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+      turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+      sx = e.clientX; sy = e.clientY;
+    };
+    cv.onpointerup = cv.onpointercancel = () => { sx = sy = null; };
 
     function place() {
       let p; do { p = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) }; }
