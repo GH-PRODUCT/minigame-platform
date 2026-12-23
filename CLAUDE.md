@@ -18,7 +18,9 @@
 3. 修改 → 在本機測試（見下方「測試」）→ 確認瀏覽器主控台沒有錯誤。
 4. 有改到的 CSS／JS，要把 `index.html` 裡對應的 `?v=` 改成新的版本號（格式 `YYYYMMDD` 加一個字母，例如 `20261219a`），不然大家的瀏覽器會讀到舊快取。
 5. **更新記憶庫**（見下方「記憶庫」），跟這次的修改一起 commit。
-   `git commit`（訊息用中文寫清楚改了什麼）→ `git push origin main`。直接推 main，不開分支、不開 PR。
+   `git commit`（訊息用中文寫清楚改了什麼）→ 推上 main。直接推 main，不開分支、不開 PR。
+   - **在 Discord 機器人裡**：每個討論串有自己的工作資料夾（git worktree，不在任何分支上），**一律用 `git push origin HEAD:main`** 推送；其他討論串可能同時在改，被拒就 `git pull --rebase origin main` 再推。
+   - 在一般資料夾（例如 `D:\Claude\minigame-platform` 本身）則用 `git push origin main`。
 6. 最後的回覆（會直接顯示在 Discord）：改了什麼（2～4 點）、網頁網址 https://gh-product.github.io/minigame-platform/ ，並提醒「GitHub Pages 約 1～2 分鐘後更新，看不到就重新整理」。
 
 ## 記憶庫（`docs/MEMORY.md`）

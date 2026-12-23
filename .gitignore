@@ -2,7 +2,7 @@
 Thumbs.db
 .vscode/
 tools/levels-out/
-node_modules/
+node_modules
 .shots/
 .inbox/
 .claude/settings.local.json
