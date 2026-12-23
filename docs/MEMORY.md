@@ -10,6 +10,7 @@
 
 ## 使用者偏好
 
+- 連載漫畫：使用者給的四格圖整張直接放，不要切格（2026-12-23，需求：Cynthia）
 - 音樂／音效開關統一用甜心消消樂那款圖示按鈕，放在右上角按鈕列（2026-12-21，需求：王百九）
 
 ## 已定案的設計決定
@@ -29,7 +30,7 @@
 ## 踩過的坑
 
 - 用 `head -c`／`tail -c` 這類按位元組切檔的指令，會把 CRLF 切壞，整個檔案在 git 裡變成全部改過；一律用 Edit／Write（2026-12-21）
-- 素材匯入工具讀不了 PDF：先用 Node 解出 PDF 內嵌的原圖（zlib 解壓＋PNG predictor）存到 `.shots/`，再用匯入工具放進 `assets/`；四格漫畫要切成一格一張，手機才看得清楚（2026-12-23，需求：Cynthia）
+- 素材匯入工具讀不了 PDF：先用 Node 解出 PDF 內嵌的原圖（zlib 解壓＋PNG predictor）存到 `.shots/`，再用匯入工具放進 `assets/`（2026-12-23，需求：Cynthia）
 - `env(safe-area-inset-*)` 要 viewport 有 `viewport-fit=cover` 才會生效（之前沒開，寫了也沒用）；新加固定在角落的按鈕記得加上 safe-area（2026-12-23，需求：Cynthia）
 - 兔吉不管螢幕多寬都要固定在「畫面」右下角（`position:fixed`）；之前 `style.css` 寬度小於 1440px 時用 `absolute!important`，蓋過 JS 的設定，兔吉就跑到頁面最底下（筆電或 Windows 縮放 125%／150% 才會遇到）。改兔吉位置要查 CSS 的 `!important`（2026-12-23，需求：王百九）
 - 甜心消消樂「運送食材」關不要用中間有洞的盤面（例如 pillars、zigzag）或 6 色：食材容易卡住，加步數也救不回過關率；改成 cross／diamond 等形狀＋5 色就正常（2026-12-23，需求：Cynthia）
