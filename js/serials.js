@@ -232,6 +232,21 @@ const Serials = [
       ] },
       { title: '開會效率', date: '2026-12-23', panels: [
         { img: 'assets/serial/office-ghost/ep16.jpg', scene: '老闆嫌效率差，小貓說每天都在開會；老闆說以後少開會，下午先開個會討論要砍哪一場' }
+      ] },
+      { title: '特休自由', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep17.jpg', scene: '老闆說特休想休就休，卻說月底不行、月初也忙；小貓說那排二月三十號好了' }
+      ] },
+      { title: '工作與生活', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep18.jpg', scene: '老闆說工作和生活要平衡，把一疊工作丟給小貓今晚做完、自己去打高爾夫；小貓說原來我們兩個合起來才平衡' }
+      ] },
+      { title: '員工旅遊', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep19.jpg', scene: '老闆宣布週日員工旅遊，車錢餐費自理、全員到齊；小貓說懂了，公司出的是命令' }
+      ] },
+      { title: '跨部門合作', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep20.jpg', scene: '老闆說跨部門合作就像踢球，業務和企劃把球互踢；小貓抱著「責任」球說難怪都沒人想射門' }
+      ] },
+      { title: '年終獎金', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep21.jpg', scene: '老闆說今年年終特別厚，小貓打開大紅包，裡面是明年整整十二個月的班表' }
       ] }
     ]
   }
