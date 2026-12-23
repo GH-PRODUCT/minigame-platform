@@ -30,6 +30,7 @@
 - 用 `head -c`／`tail -c` 這類按位元組切檔的指令，會把 CRLF 切壞，整個檔案在 git 裡變成全部改過；一律用 Edit／Write（2026-12-21）
 - 素材匯入工具讀不了 PDF：先用 Node 解出 PDF 內嵌的原圖（zlib 解壓＋PNG predictor）存到 `.shots/`，再用匯入工具放進 `assets/`；四格漫畫要切成一格一張，手機才看得清楚（2026-12-23，需求：Cynthia）
 - `env(safe-area-inset-*)` 要 viewport 有 `viewport-fit=cover` 才會生效（之前沒開，寫了也沒用）；新加固定在角落的按鈕記得加上 safe-area（2026-12-23，需求：Cynthia）
+- 兔吉不管螢幕多寬都要固定在「畫面」右下角（`position:fixed`）；之前 `style.css` 寬度小於 1440px 時用 `absolute!important`，蓋過 JS 的設定，兔吉就跑到頁面最底下（筆電或 Windows 縮放 125%／150% 才會遇到）。改兔吉位置要查 CSS 的 `!important`（2026-12-23，需求：王百九）
 - 測試路由寫 `play/snake`，不要加開頭的 `/`，Git Bash 會轉成 Windows 路徑（2026-12-21）
 
 ## 待確認
