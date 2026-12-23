@@ -427,13 +427,16 @@
       let S = 48, padB = 0, dpr = 1;
       function layout() {
         const desktop = matchMedia('(min-width:1000px) and (min-height:580px)').matches;
-        const frame = matchMedia('(max-width:600px)').matches ? 32 : 52;
+        // 外框（border＋padding）直接讀 CSS，手機直放時外框比較細（見 style.css「直放手機：盤面放大」）
+        const wcs = getComputedStyle(wrap);
+        const frame = ['borderLeftWidth', 'borderRightWidth', 'paddingLeft', 'paddingRight'].reduce((a, k) => a + (parseFloat(wcs[k]) || 0), 0) || 52;
+        const song = root.querySelector('.m3-song-fixed'), songH = song ? song.offsetHeight + 10 : 20;
         // 手機橫放：分數和道具在左欄、盤面在右邊（版面見 style.css「iPhone 橫放」）
         const phoneLand = !desktop && matchMedia('(orientation:landscape) and (max-height:500px)').matches;
         const avail = Math.min(root.clientWidth - (desktop ? 460 : phoneLand ? 300 : 0) - frame, 600);   // 扣掉盤面外框
         // 高度也要塞得下：扣掉頁首、上方列、HUD、盤面框和下方說明
         const head = root.querySelector('.m3-head'), tools = root.querySelector('.m3-tools'), line = root.querySelector('.sugar-hint');
-        const fixed = phoneLand ? 24 + frame : 74 + head.offsetHeight + tools.offsetHeight + Math.max(32,line.offsetHeight) + frame + 76;
+        const fixed = phoneLand ? 24 + frame : 74 + head.offsetHeight + tools.offsetHeight + Math.max(32,line.offsetHeight) + frame + Math.max(24, songH + 6);
         const availH = window.innerHeight - (desktop ? 224 : fixed);
         // The frame's width is fixed by CSS, independent of canvas pixels.
         S = Math.max(22, Math.min(66, Math.floor(avail / eng.C), Math.floor(availH / (eng.R + .4))));
