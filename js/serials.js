@@ -214,6 +214,24 @@ const Serials = [
       ] },
       { title: '夢想', date: '2026-12-23', panels: [
         { img: 'assets/serial/office-ghost/ep10.jpg', scene: '面試時老闆問夢想，小貓說不用上班；老闆問那來面試幹嘛，小貓說夢想還沒實現啊' }
+      ] },
+      { title: '人力精簡', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep11.jpg', scene: '老闆把離職同事的工作都交給小貓，說他一個抵三個；小貓問那另外兩份薪水呢' }
+      ] },
+      { title: '無可取代', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep12.jpg', scene: '老闆說小貓是無可取代的人才，所以沒人能代他休假；小貓說那改領安慰獎就好' }
+      ] },
+      { title: '加薪條件', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep13.jpg', scene: '老闆說公司賺錢就加薪，賺錢了又說等明年；小貓問這次可以順便寫年份嗎' }
+      ] },
+      { title: '離職面談', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep14.jpg', scene: '老闆問誰逼小貓走的，小貓說他每天早上都對我吼；老闆說叫他明天別來，小貓說那我睡到自然醒' }
+      ] },
+      { title: 'AI危機', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep15.jpg', scene: '老闆要小貓小心被 AI 取代，結果機器人把報告批成整份重做；小貓說老闆，它會做你的工作了' }
+      ] },
+      { title: '開會效率', date: '2026-12-23', panels: [
+        { img: 'assets/serial/office-ghost/ep16.jpg', scene: '老闆嫌效率差，小貓說每天都在開會；老闆說以後少開會，下午先開個會討論要砍哪一場' }
       ] }
     ]
   }
