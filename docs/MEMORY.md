@@ -11,6 +11,7 @@
 ## 使用者偏好
 
 - 連載漫畫：使用者給的四格圖整張直接放，不要切格（2026-12-23，需求：Cynthia）
+- 檔案太大、Discord 傳不上去時，請對方放到 OneDrive 共用資料夾 `minigame-platform`（就是機器人電腦同步的那個資料夾），放好後在 Discord 講子資料夾和檔名，Claude 再從本機讀取、用匯入工具處理。有人問或卡在檔案大小限制時，就貼這個連結給他：https://gamehoursm365-my.sharepoint.com/:f:/r/personal/cynthia_chou_gamehours_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fcynthia%5Fchou%5Fgamehours%5Fcom%2FDocuments%2Fminigame%2Dplatform&share=cgoP0aBICyL4TqvlTFeHuI9ZEgUDPrGij7Kctg7p9lJ6GBtvXQ （2026-12-23，需求：王百九；使用者同意連結公開在記憶庫）
 - 音樂／音效開關統一用甜心消消樂那款圖示按鈕，放在右上角按鈕列（2026-12-21，需求：王百九）
 
 ## 已定案的設計決定
